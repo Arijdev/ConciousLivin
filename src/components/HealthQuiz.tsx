@@ -1,14 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
-import type { LucideIcon } from 'lucide-react';import { QUIZ_QUESTIONS, HEALTH_RESOURCES } from '@/data/healthData';
+import type { LucideIcon } from 'lucide-react';
+import { QUIZ_QUESTIONS, HEALTH_RESOURCES } from '@/data/healthData';
 import { useCart } from '@/context/CartContext';
 import { useCountryCurrency } from '@/context/CountryCurrencyContext';
-import { 
-  Sparkles, 
-  CheckCircle2, 
-  RotateCcw, 
-  Award, 
+import {
+  Sparkles,
+  CheckCircle2,
+  RotateCcw,
+  Award,
   ShoppingBag,
   HeartPulse,
   Flame,
@@ -101,7 +102,7 @@ export const HealthQuiz: React.FC = () => {
   };
 
   const dominantCat = getDominantCategory();
-  
+
   // Recommend books matching dominant category
   const recommendedPaidResource = HEALTH_RESOURCES.find(r => !r.isFree && (r.category === dominantCat || r.category === 'nutrition')) || HEALTH_RESOURCES[0];
   const recommendedFreeResource = HEALTH_RESOURCES.find(r => r.isFree) || HEALTH_RESOURCES[2];
@@ -109,16 +110,16 @@ export const HealthQuiz: React.FC = () => {
   const currentQ = QUIZ_QUESTIONS[currentStep];
 
   return (
-    <section id="quiz" className="py-20 bg-[#F9FAFB] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#334155] scroll-mt-20">
+    <section id="quiz" className="py-12 sm:py-20 bg-[#F9FAFB] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#334155] scroll-mt-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
-        <div className="text-center space-y-3 mb-10">
+        <div className="text-center space-y-3 mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F1F5F9] dark:bg-[#1E293B] text-[#1E293B] dark:text-[#E2E8F0] text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>DR. ARIF'S 60-SECOND HEALTH ASSESSMENT</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-semibold text-[#1E293B] dark:text-[#E2E8F0] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-semibold text-[#1E293B] dark:text-[#E2E8F0] tracking-tight">
             Discover Your Personalized Wellness Protocol
           </h2>
           <p className="text-[#64748B] dark:text-[#94A3B8] text-sm sm:text-base max-w-xl mx-auto">
@@ -127,11 +128,11 @@ export const HealthQuiz: React.FC = () => {
         </div>
 
         {/* Quiz Card Box */}
-        <div className="bg-white dark:bg-[#1E293B] rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] dark:border-[#334155]">
-          
+        <div className="bg-white dark:bg-[#1E293B] rounded-2xl sm:rounded-3xl p-4 sm:p-10 border border-[#E2E8F0] dark:border-[#334155]">
+
           {!isFinished ? (
             <div className="space-y-6">
-              
+
               {/* Progress Bar */}
               <div className="space-y-2">
                 <div className="flex justify-between items-center text-xs font-semibold text-[#64748B] dark:text-[#94A3B8]">
@@ -183,7 +184,7 @@ export const HealthQuiz: React.FC = () => {
           ) : (
             /* Quiz Results Display */
             <div className="space-y-8 animate-fadeIn">
-              
+
               {/* Result Header */}
               <div className="text-center space-y-3">
                 <div className="w-16 h-16 rounded-full bg-[#0F766E]/10 text-[#0F766E] dark:text-[#14B8A6] flex items-center justify-center mx-auto">
@@ -199,7 +200,7 @@ export const HealthQuiz: React.FC = () => {
 
               {/* Recommended Guides Pair */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                
+
                 {/* 1. Free Recommended Guide */}
                 <div className="p-5 rounded-2xl bg-[#E6F4F1] dark:bg-[#134E4A]/70 border border-[#0F766E] flex flex-col justify-between space-y-4">
                   <div>
@@ -214,7 +215,7 @@ export const HealthQuiz: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                     <span className="text-xs font-semibold text-[#0F766E] dark:text-[#14B8A6]">100% FREE</span>
                     <button
                       onClick={() => openReader(recommendedFreeResource)}
@@ -228,7 +229,7 @@ export const HealthQuiz: React.FC = () => {
                 {/* 2. Premium Recommended Masterclass */}
                 <div className="p-5 rounded-2xl bg-[#F9FAFB] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] flex flex-col justify-between space-y-4">
                   <div>
-                    <div className="inline-block px-2.5 py-0.5 rounded-full bg-[#1E293B] text-[#1E293B] dark:text-[#E2E8F0] text-[10px] font-semibold uppercase mb-2">
+                    <div className="inline-block px-2.5 py-0.5 rounded-full bg-[#1E293B] dark:bg-[#334155] text-white text-[10px] font-semibold uppercase mb-2">
                       RECOMMENDED CLINICAL MASTERCLASS
                     </div>
                     <h4 className="text-sm font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
@@ -239,7 +240,7 @@ export const HealthQuiz: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                     <span className="text-sm font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
                       {formatPrice(recommendedPaidResource.price)}
                     </span>

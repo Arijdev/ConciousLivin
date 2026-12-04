@@ -1,14 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';import { DOCTOR_INFO, FAQS } from '@/data/healthData';
+import Link from 'next/link';
+import { DOCTOR_INFO, FAQS } from '@/data/healthData';
 import { useCart } from '@/context/CartContext';
-import { 
-  ChevronDown, 
-  Mail, 
-  Send, 
-  ShieldAlert, 
-  CheckCircle2} from 'lucide-react';
+import {
+  ChevronDown,
+  Mail,
+  Send,
+  ShieldAlert,
+  CheckCircle2
+} from 'lucide-react';
 import { Logo } from '@/components/Logo';
 
 export const Footer: React.FC = () => {
@@ -25,16 +27,16 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#F1F5F9] dark:bg-[#1E293B]/70 text-[#1E293B] dark:text-[#E2E8F0] pt-20 pb-12 border-t border-[#E2E8F0] dark:border-[#334155] transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        
+    <footer className="bg-[#F1F5F9] dark:bg-[#1E293B]/70 text-[#1E293B] dark:text-[#E2E8F0] pt-12 pb-10 sm:pt-20 sm:pb-12 border-t border-[#E2E8F0] dark:border-[#334155] transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+
         {/* FAQ Section */}
         <div className="max-w-3xl mx-auto space-y-6">
           <div className="text-center space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4F1] dark:bg-[#134E4A] text-[#0F766E] dark:text-[#14B8A6] text-xs font-semibold uppercase tracking-wider">
               <span>FREQUENTLY ASKED QUESTIONS</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-semibold text-[#1E293B] dark:text-[#E2E8F0] tracking-tight">
+            <h3 className="text-xl sm:text-3xl font-semibold text-[#1E293B] dark:text-[#E2E8F0] tracking-tight">
               Clinical, Guide & Purchase Details
             </h3>
             <p className="text-xs sm:text-sm text-[#64748B] dark:text-[#94A3B8]">
@@ -51,13 +53,13 @@ export const Footer: React.FC = () => {
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
                   suppressHydrationWarning
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-[#1E293B] dark:text-[#E2E8F0] hover:text-[#0F766E] dark:hover:text-[#14B8A6] transition-colors"
+                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-[#1E293B] dark:text-[#E2E8F0] hover:text-[#0F766E] dark:hover:text-[#14B8A6] transition-colors"
                 >
                   <span>{faq.question}</span>
-                  <ChevronDown className={`w-5 h-5 text-[#0F766E] dark:text-[#14B8A6] transition-transform duration-200 shrink-0 ${openFaq === idx ? '' : ''}`} />
+                  <ChevronDown className={`w-5 h-5 text-[#0F766E] dark:text-[#14B8A6] transition-transform duration-200 shrink-0 ${openFaq === idx ? 'rotate-180' : ''}`} />
                 </button>
                 {openFaq === idx && (
-                  <div className="p-5 pt-0 text-xs sm:text-sm text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed border-t border-[#E2E8F0] dark:border-[#334155]">
+                  <div className="p-4 sm:p-5 pt-0 text-xs sm:text-sm text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed border-t border-[#E2E8F0] dark:border-[#334155]">
                     {faq.answer}
                   </div>
                 )}
@@ -67,12 +69,12 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Newsletter Box */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#1E293B] border border-[#334155] text-center space-y-4 max-w-4xl mx-auto text-white">
+        <div className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-[#1E293B] border border-[#334155] text-center space-y-4 max-w-4xl mx-auto text-white">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-semibold uppercase">
             <Mail className="w-3.5 h-3.5" />
             <span>WEEKLY CLINICAL INSIGHTS</span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-semibold">
+          <h3 className="text-xl sm:text-3xl font-semibold">
             Join 35,000+ Readers on Dr. Arif’s Longevity Protocol
           </h3>
           <p className="text-xs sm:text-sm text-[#CBD5E1] max-w-xl mx-auto leading-relaxed">
@@ -109,7 +111,7 @@ export const Footer: React.FC = () => {
 
         {/* Footer Main Columns */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pt-8 border-t border-[#E2E8F0] dark:border-[#334155] text-xs">
-          
+
           {/* Col 1: Doctor Info */}
           <div className="space-y-3 md:col-span-2">
             <Logo
@@ -166,11 +168,11 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-center sm:text-left">
             <p className="text-[#64748B] dark:text-[#94A3B8] font-normal">
               © {new Date().getFullYear()} ConciousLivin Health Academy — Dr. Arif Chowdhury. All Rights Reserved.
             </p>
-            <div className="flex items-center gap-4 text-[#64748B] dark:text-[#94A3B8]">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[#64748B] dark:text-[#94A3B8]">
               <Link href="/privacy" className="hover:text-[#1E293B] dark:hover:text-[#E2E8F0]">Privacy Policy</Link>
               <span>•</span>
               <Link href="/terms" className="hover:text-[#1E293B] dark:hover:text-[#E2E8F0]">Terms of Service</Link>

@@ -97,13 +97,13 @@ export const CustomerDashboardModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1E293B] animate-fadeIn overflow-y-auto">
-      <div className="relative w-full max-w-4xl bg-white dark:bg-[#1E293B] rounded-3xl overflow-hidden border border-[#E2E8F0] dark:border-[#334155] my-auto">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2 sm:p-6 bg-[#1E293B]/90 animate-fadeIn overflow-y-auto">
+      <div className="relative w-full max-w-4xl bg-white dark:bg-[#1E293B] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E2E8F0] dark:border-[#334155] my-auto">
         
         {/* Top Header */}
-        <div className="p-6 bg-[#1E293B] text-white flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-white/60 shrink-0">
+        <div className="p-4 sm:p-6 bg-[#1E293B] text-white flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-white/60 shrink-0">
               <Image
                 src={user.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80'}
                 alt={user.name}
@@ -113,18 +113,18 @@ export const CustomerDashboardModal: React.FC = () => {
                 className="object-cover"
               />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-lg font-semibold text-white">{user.name}</h3>
-                <span className="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-semibold uppercase tracking-wider">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <h3 className="text-base sm:text-lg font-semibold text-white truncate">{user.name}</h3>
+                <span className="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-semibold uppercase tracking-wider shrink-0">
                   Verified Patient
                 </span>
               </div>
-              <p className="text-xs text-[#CBD5E1]">{user.email}</p>
+              <p className="text-xs text-[#CBD5E1] truncate">{user.email}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 ml-auto">
             <button
               onClick={() => {
                 logout();
@@ -136,6 +136,7 @@ export const CustomerDashboardModal: React.FC = () => {
             </button>
             <button
               onClick={() => setIsCustomerDashboardOpen(false)}
+              aria-label="Close dashboard"
               className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
             >
               <X className="w-5 h-5" />
@@ -144,7 +145,7 @@ export const CustomerDashboardModal: React.FC = () => {
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center gap-2 px-6 py-3 bg-[#F9FAFB] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#334155] text-xs font-semibold overflow-x-auto">
+        <div className="flex items-center gap-2 px-3 sm:px-6 py-2.5 sm:py-3 bg-[#F9FAFB] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#334155] text-xs font-semibold overflow-x-auto">
           <button
             onClick={() => setActiveTab('library')}
             className={`px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 whitespace-nowrap ${
@@ -195,7 +196,7 @@ activeTab === 'profile'
         </div>
 
         {/* Tab Contents */}
-        <div className="p-6 sm:p-8 max-h-[65vh] overflow-y-auto space-y-6">
+        <div className="p-4 sm:p-8 max-h-[70dvh] sm:max-h-[65vh] overflow-y-auto space-y-6">
           
           {/* TAB 1: UNLOCKED LIBRARY */}
 {activeTab === 'library' && (
@@ -387,7 +388,7 @@ activeTab === 'profile'
                     return (
                       <div
                         key={item.id}
-                        className="flex items-center justify-between p-3.5 rounded-2xl bg-[#F9FAFB] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] gap-3"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl bg-[#F9FAFB] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] gap-3"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="w-9 h-9 rounded-xl bg-[#0F766E]/10 text-[#0F766E] dark:text-[#14B8A6] flex items-center justify-center shrink-0">
@@ -397,7 +398,7 @@ activeTab === 'profile'
                             <h5 className="text-xs font-semibold text-[#1E293B] dark:text-[#E2E8F0] truncate">
                               {item.resourceTitle}
                             </h5>
-                            <div className="flex items-center gap-2 text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                               <span>Downloaded: {item.downloadedAt}</span>
                               <span>•</span>
                               <span>{item.fileFormat}</span>
@@ -408,7 +409,7 @@ activeTab === 'profile'
                         {resourceObj && (
                           <button
                             onClick={() => downloadResourceDoc(resourceObj)}
-                            className="px-3.5 py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-semibold transition-all flex items-center gap-1 shrink-0"
+                            className="w-full sm:w-auto justify-center px-3.5 py-2 sm:py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-semibold transition-all flex items-center gap-1 shrink-0"
                           >
                             <Download className="w-3.5 h-3.5" />
                             <span>Download Again</span>
@@ -471,8 +472,8 @@ activeTab === 'profile'
                         {order.items.map(it => {
                           const resObj = resources.find(r => r.id === it.resourceId);
                           return (
-                            <div key={it.resourceId} className="flex items-center justify-between text-xs">
-                              <span className="font-semibold text-[#1E293B] dark:text-[#E2E8F0] truncate max-w-sm">
+                            <div key={it.resourceId} className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                              <span className="font-semibold text-[#1E293B] dark:text-[#E2E8F0] truncate max-w-full sm:max-w-sm">
                                 • {it.title}
                               </span>
                               {it.appointmentDate && it.appointmentTime ? (
@@ -638,7 +639,7 @@ activeTab === 'profile'
                 🩺 <strong>Need to consult with Dr. Arif Chowdhury?</strong> You can schedule a 1-on-1 virtual medical audit at any time with direct video consultation.
               </div>
 
-              <div className="pt-2 flex justify-between items-center">
+              <div className="pt-2 flex flex-wrap justify-between items-center gap-3">
                 <button
                   onClick={() => {
                     logout();

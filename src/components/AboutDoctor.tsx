@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { DOCTOR_INFO } from '@/data/healthData';
 import { 
   GraduationCap, 
@@ -34,14 +35,14 @@ export const AboutDoctor: React.FC = () => {
   ];
 
   return (
-    <section id="about-doctor" className="py-20 bg-white dark:bg-[#1E293B] scroll-mt-20">
+    <section id="about-doctor" className="py-12 sm:py-20 bg-white dark:bg-[#1E293B] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left: Doctor Visual & Accreditations */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="relative w-full h-[460px] rounded-3xl overflow-hidden border border-[#E2E8F0] dark:border-[#334155] bg-[#F1F5F9] dark:bg-[#1E293B]">
+          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
+            <div className="relative w-full h-[340px] sm:h-[420px] lg:h-[460px] rounded-3xl overflow-hidden border border-[#E2E8F0] dark:border-[#334155] bg-[#F1F5F9] dark:bg-[#1E293B]">
               <Image
                 src="/images/dr_arif.jpg"
                 alt="Dr. Arif Chowdhury MD"
@@ -50,11 +51,11 @@ export const AboutDoctor: React.FC = () => {
                 className="object-cover object-top"
               />
               
-              <div className="absolute inset-x-0 bottom-0 bg-[#1E293B] p-6 text-white">
+              <div className="absolute inset-x-0 bottom-0 bg-[#1E293B]/95 p-4 sm:p-6 text-white">
                 <span className="text-[#14B8A6] font-semibold text-xs uppercase tracking-wider">
                   Senior Health Tutor & Physician
                 </span>
-                <h3 className="text-2xl font-semibold">{DOCTOR_INFO.name}</h3>
+                <h3 className="text-xl sm:text-2xl font-semibold">{DOCTOR_INFO.name}</h3>
                 <p className="text-xs text-[#94A3B8] mt-0.5">{DOCTOR_INFO.title}</p>
               </div>
             </div>
@@ -132,13 +133,13 @@ export const AboutDoctor: React.FC = () => {
 
             {/* Consultation Anchor Button */}
             <div className="pt-2">
-              <a
+              <Link
                 href="/consultation"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1E293B] text-white font-semibold text-xs hover:bg-[#334155] dark:hover:bg-[#0F172A] transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#1E293B] text-white font-semibold text-xs sm:text-sm hover:bg-[#334155] dark:hover:bg-[#0F172A] transition-colors text-center"
               >
                 <span>Schedule a Clinical Consultation With Dr. Arif</span>
-                <HeartHandshake className="w-4 h-4" />
-              </a>
+                <HeartHandshake className="w-4 h-4 shrink-0" />
+              </Link>
             </div>
 
           </div>

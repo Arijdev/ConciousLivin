@@ -1,7 +1,5 @@
-import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import { getPageKeywords } from '@/lib/keywords';
-import { AppShell } from '@/components/AppShell';
 
 export const metadata = pageMetadata({
   title: 'Conscious Living Health Academy | Dr. Arif Chowdhury MD',
@@ -17,5 +15,5 @@ export default function HomeLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <AppShell>{children}</AppShell>;
+  return children;
 }

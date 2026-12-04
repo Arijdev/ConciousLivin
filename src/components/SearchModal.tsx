@@ -42,8 +42,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     : HEALTH_ARTICLES;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 pt-20 bg-[#0F172A]/70 animate-fadeIn overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#1E293B] rounded-3xl overflow-hidden border border-[#E2E8F0] dark:border-[#334155]">
+    <div className="fixed inset-0 z-50 flex items-start justify-center p-2.5 sm:p-6 pt-12 sm:pt-20 bg-[#0F172A]/70 animate-fadeIn overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-[#1E293B] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E2E8F0] dark:border-[#334155]">
         
         {/* Search Input Bar */}
         <div className="p-4 sm:p-5 border-b border-[#E2E8F0] dark:border-[#334155] flex items-center gap-3">

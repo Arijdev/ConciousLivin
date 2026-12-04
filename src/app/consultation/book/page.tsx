@@ -133,24 +133,24 @@ function ConsultationBookingContent() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F9FAFB] dark:bg-[#0F172A] px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:px-8">
+    <div className="min-h-screen bg-[#F9FAFB] dark:bg-[#0F172A] px-4 pb-12 pt-24 sm:px-6 sm:pb-16 sm:pt-32 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-8 flex items-center gap-3 text-sm text-[#0F766E] dark:text-[#14B8A6]">
-          <Stethoscope className="h-5 w-5" />
+        <div className="mb-6 sm:mb-8 flex items-center gap-3 text-sm text-[#0F766E] dark:text-[#14B8A6]">
+          <Stethoscope className="h-5 w-5 shrink-0" />
           <span>1-on-1 Consultation Booking</span>
         </div>
 
-        <div className="mb-8 text-center sm:mb-10">
-          <h1 className="text-3xl font-semibold tracking-tight text-[#1E293B] dark:text-[#E2E8F0] sm:text-4xl">
+        <div className="mb-6 sm:mb-10 text-center">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#1E293B] dark:text-[#E2E8F0] sm:text-4xl">
             Book Your Private Consultation
           </h1>
-          <p className="mx-auto mt-4 max-w-3xl text-base text-[#64748B] dark:text-[#94A3B8]">
+          <p className="mx-auto mt-3 sm:mt-4 max-w-3xl text-sm sm:text-base text-[#64748B] dark:text-[#94A3B8]">
             Select a 15-minute, 30-minute, or 1-hour session, then choose an available time. All times are India Standard Time.
           </p>
         </div>
 
         <div className="grid items-start gap-6 md:grid-cols-[minmax(235px,0.82fr)_minmax(0,1.3fr)] lg:gap-8">
-          <aside className="grid gap-3 sm:grid-cols-3 md:grid-cols-1 md:gap-4">
+          <aside className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:grid-cols-1 md:gap-4">
             {CONSULTATION_PACKAGES.map((pkg) => {
               const isSelected = selectedPackage.id === pkg.id;
 
@@ -162,17 +162,17 @@ function ConsultationBookingContent() {
                     setSelectedPackageId(pkg.id);
                     setSelectedSlot(getAvailableSlots(pkg.durationMinutes)[0]);
                   }}
-                  className={`w-full rounded-2xl border p-3 text-left transition-all sm:p-4 lg:p-5 ${
+                  className={`w-full rounded-2xl border p-4 text-left transition-all lg:p-5 ${
 isSelected
 ? 'border-[#0F766E] bg-[#E6F4F1] dark:bg-[#134E4A]'
-: 'border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] hover:border-[#E2E8F0] dark:hover:border-[#334155]'
+: 'border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] hover:border-[#0F766E]'
 }`}
                 >
-                  <div className="mb-3 flex items-center justify-between gap-3">
+                  <div className="mb-2 sm:mb-3 flex items-center justify-between gap-3">
                     <h2 className="text-base font-semibold text-[#1E293B] dark:text-[#E2E8F0] lg:text-xl">{pkg.title}</h2>
                   </div>
 
-                  <div className="mb-3 flex items-baseline gap-2">
+                  <div className="mb-2 sm:mb-3 flex flex-wrap items-baseline gap-2">
                     <span className="text-2xl font-semibold text-[#1E293B] dark:text-[#E2E8F0] lg:text-3xl">{formatPrice(pkg.price)}</span>
                     <span className="text-xs text-[#64748B] dark:text-[#94A3B8] lg:text-sm">{pkg.duration}</span>
                   </div>
@@ -183,7 +183,7 @@ isSelected
             })}
           </aside>
 
-          <section className="rounded-3xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] p-6 sm:p-8">
+          <section className="rounded-2xl sm:rounded-3xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] p-4 sm:p-6 md:p-8">
             <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
               <div className="flex items-center gap-3">
                 <div className="rounded-xl bg-[#E6F4F1] dark:bg-[#134E4A] p-2 text-[#0F766E] dark:text-[#14B8A6]">
@@ -257,13 +257,13 @@ isSelected
 
                 <div>
                   <p className="mb-2 text-sm font-normal text-[#1E293B] dark:text-[#E2E8F0]">Available start times (IST)</p>
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  <div className="grid grid-cols-2 gap-2 sm:gap-3 sm:grid-cols-3">
                     {availableSlots.map((slot) => (
                       <button
                         key={slot}
                         type="button"
                         onClick={() => setSelectedSlot(slot)}
-                        className={`rounded-xl border px-3 py-2 text-sm font-normal transition ${
+                        className={`rounded-xl border px-2 sm:px-3 py-2.5 text-xs sm:text-sm font-normal transition ${
 selectedSlot === slot
 ? 'border-[#0F766E] bg-[#0F766E] text-white'
 : 'border-[#E2E8F0] dark:border-[#334155] bg-[#F9FAFB] dark:bg-[#0F172A] text-[#1E293B] dark:text-[#E2E8F0] hover:border-[#0F766E] hover:text-[#0F766E] dark:hover:text-[#14B8A6]'
@@ -295,7 +295,7 @@ selectedSlot === slot
 
               <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-2 text-sm text-[#64748B] dark:text-[#94A3B8]">
-                  <Clock3 className="h-4 w-4 text-[#0F766E] dark:text-[#14B8A6]" />
+                  <Clock3 className="h-4 w-4 shrink-0 text-[#0F766E] dark:text-[#14B8A6]" />
                   <span>
                     Selected: {selectedDate} at {selectedSlot}
                   </span>
@@ -308,7 +308,7 @@ selectedSlot === slot
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center justify-center rounded-xl bg-[#0F766E] px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-[#0F766E] px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isSubmitting ? 'Connecting to PayPal…' : 'Continue to PayPal'}
                 </button>
@@ -318,7 +318,7 @@ selectedSlot === slot
         </div>
 
       </div>
-    </main>
+    </div>
   );
 }
 

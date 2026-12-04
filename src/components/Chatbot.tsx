@@ -38,20 +38,20 @@ export function Chatbot() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
       {open && (
-        <div className="mb-3 w-80 rounded-2xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B]">
-          <div className="flex items-center justify-between rounded-t-2xl bg-[#0F766E] px-4 py-2 text-white">
-            <span className="text-sm font-normal">Health Team</span>
-            <button onClick={() => setOpen(false)} className="p-1 rounded hover:bg-white/20">✕</button>
+        <div className="mb-3 w-[calc(100vw-2rem)] sm:w-80 max-w-sm rounded-2xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] shadow-2xl">
+          <div className="flex items-center justify-between rounded-t-2xl bg-[#0F766E] px-4 py-2.5 text-white">
+            <span className="text-sm font-semibold">Health Team</span>
+            <button onClick={() => setOpen(false)} aria-label="Close chat" className="p-1 rounded hover:bg-white/20">✕</button>
           </div>
-          <div className="h-64 overflow-y-auto px-3 py-2 text-sm space-y-3">
+          <div className="h-[min(52dvh,17rem)] overflow-y-auto px-3 py-2 text-sm space-y-3">
             {msgs.map((m, i) => (
               <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[80%] rounded-2xl px-4 py-2.5 ${
+                <div className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 ${
                   m.role === 'user' 
                     ? 'bg-[#0F766E] text-white rounded-br-sm' 
-                    : 'bg-[#F1F5F9] dark:bg-[#1E293B] text-[#1E293B] dark:text-[#E2E8F0] rounded-bl-sm'
+                    : 'bg-[#F1F5F9] dark:bg-[#0F172A] text-[#1E293B] dark:text-[#E2E8F0] rounded-bl-sm'
                 }`}>
                   {m.role === 'user' ? (
                     <span className="whitespace-pre-wrap">{m.text}</span>
@@ -75,20 +75,22 @@ export function Chatbot() {
               </div>
             ))}
           </div>
-          <div className="flex gap-2 border-t px-3 py-2">
+          <div className="flex gap-2 border-t border-[#E2E8F0] dark:border-[#334155] px-3 py-2">
             <input 
               value={input} 
               onChange={(e) => setInput(e.target.value)} 
               onKeyDown={(e) => { if (e.key === 'Enter') send(); }} 
-              className="flex-1 rounded-lg border px-3 py-2 text-sm" 
+              className="min-w-0 flex-1 rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F9FAFB] dark:bg-[#0F172A] px-3 py-2 text-sm text-[#1E293B] dark:text-[#E2E8F0]" 
               placeholder="Ask me anything..." 
               autoFocus
             />
-            <button onClick={send} className="rounded-lg bg-[#0F766E] px-4 py-2 text-sm text-white hover:bg-[#115E59] transition-colors">Send</button>
+            <button onClick={send} className="shrink-0 rounded-lg bg-[#0F766E] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#115E59] transition-colors">Send</button>
           </div>
         </div>
       )}
-      <button onClick={() => setOpen(!open)} className="h-14 w-14 rounded-full bg-[#0F766E] text-2xl text-white shadow-xl hover:bg-[#115E59] transition-colors" aria-label="Open chat">💬</button>
+      <div className="flex justify-end">
+        <button onClick={() => setOpen(!open)} className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-[#0F766E] text-xl sm:text-2xl text-white shadow-xl hover:bg-[#115E59] transition-colors flex items-center justify-center" aria-label="Open chat">💬</button>
+      </div>
     </div>
   );
 }

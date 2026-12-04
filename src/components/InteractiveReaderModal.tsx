@@ -343,10 +343,56 @@ export const InteractiveReaderModal: React.FC = () => {
           <div className="absolute bottom-0 left-0 right-0 h-[85vh] max-h-[85vh] rounded-t-3xl shadow-2xl flex flex-col animate-slideUp" 
                style={modalBgStyle}>
             <div className="flex items-center justify-between px-4 py-3 border-b" style={borderStyle}>
-              <h3 className="font-semibold" style={textStyle}>Chapters</h3>
+              <h3 className="font-semibold" style={textStyle}>Chapters &amp; Reading Settings</h3>
               <button onClick={() => setShowMobileNav(false)} className="p-2 rounded-lg" style={textMutedStyle} onMouseEnter={e => e.currentTarget.style.backgroundColor = tc.bgTertiary} onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}>
                 <X className="w-5 h-5" />
               </button>
+            </div>
+
+            {/* Mobile Font Size & Theme Controls */}
+            <div className="px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2" style={{ ...borderStyle, backgroundColor: tc.bgSecondary }}>
+              <div className="flex items-center rounded-lg p-0.5 border" style={{ ...borderStyle, backgroundColor: tc.bgTertiary }}>
+                <span className="px-2 text-xs font-semibold" style={textMutedStyle}>Size</span>
+                {(['sm', 'base', 'lg', 'xl'] as const).map((sz) => (
+                  <button
+                    key={sz}
+                    onClick={() => setFontSize(sz)}
+                    className="px-2 py-1 rounded text-xs font-semibold transition-colors"
+                    style={{
+                      color: fontSize === sz ? 'white' : tc.textMuted,
+                      backgroundColor: fontSize === sz ? tc.accent : 'transparent',
+                    }}
+                  >
+                    {sz === 'sm' ? 'S' : sz === 'base' ? 'M' : sz === 'lg' ? 'L' : 'XL'}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center rounded-lg p-0.5 border" style={{ ...borderStyle, backgroundColor: tc.bgTertiary }}>
+                <button
+                  onClick={() => setReaderTheme('light')}
+                  className="p-1.5 rounded transition-colors"
+                  style={{ color: readerTheme === 'light' ? 'white' : tc.textMuted, backgroundColor: readerTheme === 'light' ? tc.accent : 'transparent' }}
+                  aria-label="Light mode"
+                >
+                  <Sun className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  onClick={() => setReaderTheme('sepia')}
+                  className="p-1.5 rounded transition-colors"
+                  style={{ color: readerTheme === 'sepia' ? 'white' : tc.textMuted, backgroundColor: readerTheme === 'sepia' ? tc.accent : 'transparent' }}
+                  aria-label="Sepia mode"
+                >
+                  <Coffee className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  onClick={() => setReaderTheme('dark')}
+                  className="p-1.5 rounded transition-colors"
+                  style={{ color: readerTheme === 'dark' ? 'white' : tc.textMuted, backgroundColor: readerTheme === 'dark' ? tc.accent : 'transparent' }}
+                  aria-label="Dark mode"
+                >
+                  <Moon className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
             
             <div className="px-4 py-3 border-b" style={borderStyle}>
@@ -478,30 +524,40 @@ export const InteractiveReaderModal: React.FC = () => {
       )}
 
       {/* Main Reader Modal */}
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 animate-fadeIn" style={overlayStyle}>
-        <div className="relative w-full max-w-5xl h-[92vh] flex flex-col rounded-3xl overflow-hidden border shadow-2xl" style={modalBgStyle}>
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 animate-fadeIn" style={overlayStyle}>
+        <div className="relative w-full max-w-5xl h-[100dvh] sm:h-[92dvh] flex flex-col rounded-none sm:rounded-3xl overflow-hidden border-0 sm:border shadow-2xl" style={modalBgStyle}>
           
           {/* Top App Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b" style={{ backgroundColor: '#1e293b', borderColor: tc.border, color: 'white' }}>
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(15, 118, 110, 0.2)', color: '#14b8a6' }}>
-                <BookOpen className="w-4 h-4" />
-              </div>
-              <div className="truncate">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: '#14b8a6' }}>
-                    {resource.isFree ? 'Free Digital Guide' : isUnlocked ? 'Unlocked Masterclass' : 'Sample Preview'}
-                  </span>
-                  <span className="text-[11px]" style={{ color: '#94a3b8' }}>• Dr. Arif Chowdhury</span>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 py-2.5 sm:py-3 border-b" style={{ backgroundColor: '#1e293b', borderColor: tc.border, color: 'white' }}>
+            <div className="flex items-center justify-between gap-2 min-w-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(15, 118, 110, 0.2)', color: '#14b8a6' }}>
+                  <BookOpen className="w-4 h-4" />
                 </div>
-                <h3 className="text-sm sm:text-base font-semibold text-white truncate">
-                  {resource.title}
-                </h3>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider" style={{ color: '#14b8a6' }}>
+                      {resource.isFree ? 'Free Digital Guide' : isUnlocked ? 'Unlocked Masterclass' : 'Sample Preview'}
+                    </span>
+                    <span className="hidden sm:inline text-[11px]" style={{ color: '#94a3b8' }}>• Dr. Arif Chowdhury</span>
+                  </div>
+                  <h3 className="text-sm sm:text-base font-semibold text-white truncate">
+                    {resource.title}
+                  </h3>
+                </div>
               </div>
+              <button
+                onClick={closeReader}
+                aria-label="Close reader"
+                className="sm:hidden p-2 rounded-lg transition-colors shrink-0"
+                style={{ backgroundColor: '#334155', color: '#cbd5e1' }}
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
 
             {/* Reader Controls */}
-            <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto justify-end sm:justify-end">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0 w-full sm:w-auto justify-between sm:justify-end">
               <button
                 onClick={() => setShowMobileNav(true)}
                 className="lg:hidden p-2 rounded-lg" 
@@ -650,7 +706,7 @@ export const InteractiveReaderModal: React.FC = () => {
               <button
                 onClick={closeReader}
                 aria-label="Close reader"
-                className="p-2 rounded-lg transition-colors ml-1"
+                className="hidden sm:inline-flex p-2 rounded-lg transition-colors ml-1"
                 style={{ backgroundColor: '#334155', color: '#94a3b8' }}
                 onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#475569'; e.currentTarget.style.color = 'white'; }}
                 onMouseLeave={e => { e.currentTarget.style.backgroundColor = '#334155'; e.currentTarget.style.color = '#94a3b8'; }}
@@ -854,11 +910,11 @@ export const InteractiveReaderModal: React.FC = () => {
             </div>
 
             {/* Main Reading View Pane */}
-            <main className="flex-1 overflow-y-auto p-4 sm:p-8 lg:p-10 transition-colors duration-300" ref={contentRef} style={containerStyle}>
+            <div className="flex-1 min-w-0 overflow-y-auto p-4 sm:p-8 lg:p-10 transition-colors duration-300" ref={contentRef} style={containerStyle}>
               
               {/* View 1: Reader */}
               {activeTab === 'reader' && (
-                <article className="max-w-2xl mx-auto space-y-8 pb-16">
+                <article className="max-w-2xl mx-auto space-y-6 sm:space-y-8 pb-20 sm:pb-16 min-w-0">
                   
                   {/* Introduction Callout on Chapter 1 */}
                   {activeChapterIndex === 0 && (
@@ -958,7 +1014,7 @@ export const InteractiveReaderModal: React.FC = () => {
                         a: ({ node, ...props }: any) => <a {...props} target="_blank" rel="noopener noreferrer" className="underline font-medium hover:opacity-80" style={{ color: tc.accent }} />,
                         table: ({ children, node, ...props }: any) => (
                           <div className="my-6 w-full overflow-x-auto rounded-2xl border shadow-sm" style={{ borderColor: tc.border, backgroundColor: tc.bgSecondary }}>
-                            <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[500px]">{children}</table>
+                            <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[420px] sm:min-w-[500px]">{children}</table>
                           </div>
                         ),
                         thead: ({ children, node, ...props }: any) => (
@@ -970,8 +1026,8 @@ export const InteractiveReaderModal: React.FC = () => {
                         tr: ({ children, node, ...props }: any) => (
                           <tr className="transition-colors hover:bg-black/5 dark:hover:bg-white/5">{children}</tr>
                         ),
-                        th: ({ children, node, ...props }: any) => <th className="px-4 py-3 font-semibold" style={{ color: tc.text }}>{children}</th>,
-                        td: ({ children, node, ...props }: any) => <td className="px-4 py-3 align-top leading-normal" style={{ color: tc.textSecondary }}>{children}</td>,
+                        th: ({ children, node, ...props }: any) => <th className="px-2.5 py-2 sm:px-4 sm:py-3 font-semibold" style={{ color: tc.text }}>{children}</th>,
+                        td: ({ children, node, ...props }: any) => <td className="px-2.5 py-2 sm:px-4 sm:py-3 align-top leading-normal" style={{ color: tc.textSecondary }}>{children}</td>,
                         img: ({ src, alt, node, ...props }: any) => (
                           <figure className="my-6 rounded-2xl overflow-hidden border shadow-sm" style={{ borderColor: tc.border, backgroundColor: tc.bgSecondary }}>
                             <div className="relative w-full max-h-[420px] overflow-hidden bg-slate-900/5 dark:bg-slate-900/40 flex items-center justify-center p-2 sm:p-4">
@@ -1028,12 +1084,12 @@ export const InteractiveReaderModal: React.FC = () => {
 
                   {/* Locked Chapter Notice for Paid Guides */}
                   {isLockedChapter && (
-                    <section className="mt-10 p-8 rounded-3xl text-white text-center space-y-4 border" style={{ backgroundColor: tc.accent, borderColor: tc.border }}>
-                      <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto" style={{ backgroundColor: 'rgba(255,255,255,0.2)', color: tc.accent }}>
+                    <section className="mt-8 sm:mt-10 p-5 sm:p-8 rounded-2xl sm:rounded-3xl text-white text-center space-y-4 border" style={{ backgroundColor: tc.accent, borderColor: tc.border }}>
+                      <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto" style={{ backgroundColor: 'rgba(255,255,255,0.2)', color: 'white' }}>
                         <Lock className="w-6 h-6" />
                       </div>
-                      <h3 className="text-xl font-semibold">You are previewing Chapter 1 of &ldquo;{resource.title}&rdquo;</h3>
-                      <p className="text-xs sm:text-sm max-w-md mx-auto leading-relaxed" style={{ color: 'rgba(255,255,255,0.7)' }}>
+                      <h3 className="text-lg sm:text-xl font-semibold">You are previewing Chapter 1 of &ldquo;{resource.title}&rdquo;</h3>
+                      <p className="text-xs sm:text-sm max-w-md mx-auto leading-relaxed" style={{ color: 'rgba(255,255,255,0.85)' }}>
                         Unlock the remaining {chapters.length - 1} comprehensive chapters, 30-day meal plans, supplement dosages, and get the complete high-res printable PDF.
                       </p>
                       <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -1121,7 +1177,7 @@ export const InteractiveReaderModal: React.FC = () => {
                             }
                           }}
                           disabled={isLocked}
-                          className="flex items-center justify-between p-3.5 rounded-xl border text-xs sm:text-sm font-normal transition-colors"
+                          className="w-full text-left flex items-center justify-between p-3.5 rounded-xl border text-xs sm:text-sm font-normal transition-colors"
                           style={{ 
                             backgroundColor: isLocked ? tc.bgSecondary : activeChapterIndex === idx ? tc.accentBg : tc.cardBg,
                             borderColor: isLocked ? tc.border : activeChapterIndex === idx ? tc.accent : tc.cardBorder,
@@ -1196,7 +1252,7 @@ export const InteractiveReaderModal: React.FC = () => {
                 </section>
               )}
 
-            </main>
+            </div>
 
           </div>
 

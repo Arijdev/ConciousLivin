@@ -311,11 +311,11 @@ export const AuthModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0F172A]/70 animate-fadeIn overflow-y-auto">
-      <div className="relative w-full max-w-md bg-white dark:bg-[#1E293B] rounded-3xl overflow-hidden border border-[#E2E8F0] dark:border-[#334155] my-auto">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-6 bg-[#0F172A]/70 animate-fadeIn overflow-y-auto">
+      <div className="relative w-full max-w-md bg-white dark:bg-[#1E293B] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E2E8F0] dark:border-[#334155] my-auto">
 
         {/* Top Header */}
-        <div className="p-6 bg-[#1E293B] text-white relative">
+        <div className="p-5 sm:p-6 bg-[#1E293B] text-white relative">
                 <button
                   onClick={closeAuthModal}
                   aria-label="Close"
@@ -398,7 +398,7 @@ activeTab === tab.key
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 space-y-4">
+        <div className="p-4 sm:p-6 space-y-4">
 
           {/* ─── CUSTOMER SIGN IN ──────────────────────────────── */}
           {activeTab === 'customer-login' && view === 'login' && (
@@ -683,7 +683,7 @@ activeTab === tab.key
                     placeholder="123456"
                     value={otpCode}
                     onChange={e => setOtpCode(e.target.value.replace(/\D/g, ''))}
-                    className="w-full pl-9 pr-3 py-3 rounded-xl bg-[#F9FAFB] dark:bg-[#0F172A] text-[#1E293B] dark:text-[#E2E8F0] text-lg font-mono font-semibold tracking-[0.5em] border border-[#E2E8F0] dark:border-[#334155] focus:ring-2 focus:ring-[#0F766E] outline-none text-center"
+                    className="w-full pl-9 pr-3 py-3 rounded-xl bg-[#F9FAFB] dark:bg-[#0F172A] text-[#1E293B] dark:text-[#E2E8F0] text-lg font-mono font-semibold tracking-[0.3em] sm:tracking-[0.5em] border border-[#E2E8F0] dark:border-[#334155] focus:ring-2 focus:ring-[#0F766E] outline-none text-center"
                   />
                 </div>
               </div>

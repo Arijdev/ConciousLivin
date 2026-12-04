@@ -5,7 +5,7 @@ import { HealthArticles } from '@/components/HealthArticles';
 
 export default function ArticlesPage() {
   return (
-    <section className="min-h-screen bg-[#F9FAFB] dark:bg-[#0F172A] pb-12 pt-28 sm:pt-32">
+    <section className="min-h-screen bg-[#F9FAFB] dark:bg-[#0F172A] pb-12 pt-24 sm:pt-32">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-6 max-w-3xl">
           <p className="text-sm font-semibold text-[#0F766E] dark:text-[#14B8A6]">Articles & research</p>

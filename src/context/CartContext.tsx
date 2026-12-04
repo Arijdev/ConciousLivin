@@ -44,7 +44,7 @@ interface CartContextType {
   toasts: ToastMessage[];
   addToast: (title: string, message: string, type?: 'success' | 'info' | 'cart' | 'error') => void;
   removeToast: (id: string) => void;
-  downloadResourceDoc: (resource: HealthResource) => void;
+  downloadResourceDoc: (resource: HealthResource) => Promise<void>;
   refreshResources: () => Promise<void>;
   claimBook: (resourceId: string) => void;
   isBookClaimed: (resourceId: string) => boolean;
@@ -53,7 +53,7 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const { isAuthenticated, openAuthModal, recordDownload, purchaseHistory } = useAuth();
+  const { isAuthenticated, isDoctor, openAuthModal, recordDownload, purchaseHistory } = useAuth();
   const { formatPrice } = useCountryCurrency();
   const [resources, setResources] = useState<HealthResource[]>(HEALTH_RESOURCES);
   const [loading, setLoading] = useState(true);
@@ -286,7 +286,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const isResourceUnlocked = (resourceId: string) => {
     const resource = resources.find(r => r.id === resourceId);
-    if (resource?.isFree) return true;
+    if (resource?.isFree || isDoctor) return true;
     return unlockedResources.includes(resourceId);
   };
 
@@ -350,7 +350,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const cartCount = cart.reduce((count, item) => count + item.quantity, 0);
 
 // Download PDF Document with Auth & Purchase Guard
-  const downloadResourceDoc = async (resource: HealthResource) => {
+  const downloadResourceDoc = async (resource: HealthResource): Promise<void> => {
     if (!isAuthenticated) {
       openAuthModal('customer-login', `Please sign in or create a free patient account to download "${resource.title}".`);
       return;
@@ -363,24 +363,44 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       return;
     }
 
-    // Generate PDF from full content on-the-fly
     try {
-      const response = await fetch(`/api/download-pdf/${resource.id}`);
-      if (!response.ok) throw new Error('Failed to generate PDF');
+      const response = await fetch(`/api/download-pdf/${encodeURIComponent(resource.id)}`);
+      if (!response.ok) {
+        let message = `Unable to download this PDF (HTTP ${response.status}).`;
+        try {
+          const body: unknown = await response.json();
+          if (body && typeof body === 'object' && 'error' in body && typeof body.error === 'string') {
+            message = body.error;
+          }
+        } catch (parseError) {
+          console.error('Could not read the PDF download error response:', parseError);
+        }
+        throw new Error(message);
+      }
+
+      if (!response.headers.get('content-type')?.toLowerCase().includes('application/pdf')) {
+        throw new Error('The server did not return a PDF file.');
+      }
 
       const blob = await response.blob();
+      if (blob.size === 0) throw new Error('The downloaded PDF is empty.');
+
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
       link.download = `${resource.title.replace(/[^a-zA-Z0-9]/g, '_')}_Dr_Arif_Chowdhury.pdf`;
       document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-
-      // Record download to Supabase
       try {
-        await fetch('/api/download', {
+        link.click();
+      } finally {
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      }
+
+      unlockResource(resource.id);
+      let historySaved = false;
+      try {
+        const historyResponse = await fetch('/api/download', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -391,16 +411,20 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             isFree: resource.isFree,
           }),
         });
-      } catch (err) {
-        console.error('Failed to record download:', err);
+        if (!historyResponse.ok) {
+          throw new Error(`Download history request failed (HTTP ${historyResponse.status}).`);
+        }
+        historySaved = true;
+      } catch (historyError) {
+        console.error('PDF downloaded, but its history could not be saved:', historyError);
+        addToast('History Not Saved', 'The PDF downloaded, but it could not be added to your download history.', 'error');
       }
 
-      recordDownload(resource);
-      unlockResource(resource.id);
-      addToast('Download Complete!', `"${resource.title}" PDF generated with full content.`, 'success');
+      if (historySaved) recordDownload(resource);
+      addToast('Download Complete!', `"${resource.title}" PDF downloaded.`, 'success');
     } catch (error) {
-      console.error('PDF generation failed:', error);
-      addToast('Download Failed', 'Could not generate PDF. Please try again.', 'error');
+      console.error('PDF download failed:', error);
+      addToast('Download Failed', error instanceof Error ? error.message : 'Could not download the PDF. Please try again.', 'error');
     }
   };
 

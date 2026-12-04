@@ -46,8 +46,8 @@ export default function GuidesPage() {
 
       {/* Catalogue */}
       <section aria-labelledby="catalogue-heading">
-        <div className="max-w-7xl mx-auto px-4 pt-8 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 pt-6 sm:pt-8 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
             <h2
               id="catalogue-heading"
               className="text-lg font-semibold tracking-tight text-[#1E293B] dark:text-[#E2E8F0]"

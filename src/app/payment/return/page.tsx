@@ -62,8 +62,8 @@ function PaymentReturnContent() {
   }, [clearCart, draftId, refreshHistory, unlockResource]);
 
   return (
-    <main className="flex min-h-[70vh] items-center justify-center px-4 py-16">
-      <section className="w-full max-w-xl rounded-2xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] p-8 text-center">
+    <div className="flex min-h-[75vh] items-center justify-center px-4 pt-28 pb-16">
+      <section className="w-full max-w-xl rounded-2xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] p-6 sm:p-8 text-center">
         {state === 'loading' ? <LoaderCircle className="mx-auto h-10 w-10 text-[#0F766E] dark:text-[#14B8A6]" /> : null}
         {state === 'success' ? <CheckCircle2 className="mx-auto h-10 w-10 text-[#0F766E] dark:text-[#14B8A6]" /> : null}
         {state === 'error' ? <CircleAlert className="mx-auto h-10 w-10 text-[#1E293B] dark:text-[#E2E8F0]" /> : null}
@@ -88,7 +88,7 @@ function PaymentReturnContent() {
           <p className="mt-5 text-xs text-[#64748B] dark:text-[#94A3B8]">Do not pay again if your PayPal activity already shows a completed charge. Contact support with your PayPal receipt.</p>
         ) : null}
       </section>
-    </main>
+    </div>
   );
 }
 

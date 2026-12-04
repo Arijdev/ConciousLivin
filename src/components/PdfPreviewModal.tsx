@@ -143,17 +143,17 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/90 animate-fadeIn">
-      <div className={`relative w-full h-full max-w-6xl max-h-[95vh] flex flex-col bg-white dark:bg-[#1E293B] rounded-2xl overflow-hidden ${isFullscreen ? 'fixed inset-0 max-w-full max-h-full rounded-none' : ''}`}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-[#0F172A]/90 animate-fadeIn">
+      <div className={`relative w-full h-[100dvh] sm:h-full max-w-6xl sm:max-h-[95dvh] flex flex-col bg-white dark:bg-[#1E293B] rounded-none sm:rounded-2xl overflow-hidden ${isFullscreen ? 'fixed inset-0 max-w-full max-h-full rounded-none' : ''}`}>
         
         {/* Top Bar */}
-        <div className="flex items-center justify-between px-4 py-3 bg-[#1E293B] text-white border-b border-[#E2E8F0] dark:border-[#334155]">
-          <div className="flex items-center gap-3 min-w-0">
-            <FileText className="w-6 h-6 text-[#0F766E] dark:text-[#14B8A6]" />
-            <h3 className="text-sm font-semibold truncate text-white">{title}</h3>
+        <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-[#1E293B] text-white border-b border-[#E2E8F0] dark:border-[#334155]">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <FileText className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 text-[#14B8A6]" />
+            <h3 className="text-xs sm:text-sm font-semibold truncate text-white">{title}</h3>
           </div>
           
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {!isFullscreen && (
               <button
                 onClick={() => setIsFullscreen(true)}
@@ -268,16 +268,16 @@ pageNumber === page
         </div>
 
         {/* Bottom Controls */}
-        <div className="flex items-center justify-between px-4 py-3 bg-[#F1F5F9] dark:bg-[#1E293B] border-t border-[#E2E8F0] dark:border-[#334155]">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-[#F1F5F9] dark:bg-[#1E293B] border-t border-[#E2E8F0] dark:border-[#334155]">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={() => goToPage(1)}
               disabled={pageNumber === 1 || loading}
-              className="p-2 rounded-lg bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] disabled:opacity-40 hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
+              className="hidden sm:inline-flex items-center p-2 rounded-lg bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] disabled:opacity-40 hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
               title="First Page"
             >
-              <ChevronLeft className="w-5 h-5" />
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4 -mr-2" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
             
             <button
@@ -286,10 +286,10 @@ pageNumber === page
               className="p-2 rounded-lg bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] disabled:opacity-40 hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
               title="Previous Page"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
             
-            <span className="px-3 py-1.5 text-sm font-mono font-semibold text-[#1E293B] dark:text-[#E2E8F0] bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-lg min-w-[80px] text-center">
+            <span className="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-mono font-semibold text-[#1E293B] dark:text-[#E2E8F0] bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-lg min-w-[68px] sm:min-w-[80px] text-center">
               {pageNumber} / {numPages}
             </span>
             
@@ -299,31 +299,31 @@ pageNumber === page
               className="p-2 rounded-lg bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] disabled:opacity-40 hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
               title="Next Page"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
             
             <button
               onClick={() => goToPage(numPages)}
               disabled={pageNumber === numPages || loading}
-              className="p-2 rounded-lg bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] disabled:opacity-40 hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
+              className="hidden sm:inline-flex items-center p-2 rounded-lg bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] disabled:opacity-40 hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
               title="Last Page"
             >
-              <ChevronRight className="w-5 h-5" />
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4 -mr-2" />
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
           
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={zoomOut}
               disabled={scale <= 0.5 || loading}
               className="p-2 rounded-lg bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] disabled:opacity-40 hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
               title="Zoom Out"
             >
-              <ZoomOut className="w-5 h-5" />
+              <ZoomOut className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
             
-            <span className="px-3 py-1.5 text-sm font-mono font-semibold text-[#1E293B] dark:text-[#E2E8F0] bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-lg min-w-[60px] text-center">
+            <span className="px-2 sm:px-3 py-1.5 text-xs sm:text-sm font-mono font-semibold text-[#1E293B] dark:text-[#E2E8F0] bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-lg min-w-[52px] sm:min-w-[60px] text-center">
               {Math.round(scale * 100)}%
             </span>
             
@@ -333,7 +333,7 @@ pageNumber === page
               className="p-2 rounded-lg bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] disabled:opacity-40 hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
               title="Zoom In"
             >
-              <ZoomIn className="w-5 h-5" />
+              <ZoomIn className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
             
             <button
@@ -341,11 +341,11 @@ pageNumber === page
               className="p-2 rounded-lg bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
               title="Reset Zoom"
             >
-              <RotateCcw className="w-5 h-5" />
+              <RotateCcw className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
           
-          <div className="flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2">
             <button
               onClick={() => setShowThumbnails(!showThumbnails)}
               className={`p-2 rounded-lg transition-colors ${showThumbnails ? 'bg-[#E6F4F1] dark:bg-[#134E4A] text-[#0F766E] dark:text-[#14B8A6]' : 'bg-white dark:bg-[#1E293B] text-[#64748B] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]'} border border-[#E2E8F0] dark:border-[#334155]`}

@@ -534,27 +534,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       isFree: resource.isFree,
     };
 
-    // Optimistic update
+    // The download API persists the history record; keep this update local.
     setDownloadHistory(prev => [historyItem, ...prev.filter(d => d.resourceId !== resource.id)]);
-
-    // Persist to Supabase
-    try {
-      await supabase.from('download_history').insert({
-        user_id: session.user.id,
-        resource_id: resource.id.startsWith('doc_guide_') || resource.id.startsWith('seed_') ? null : resource.id,
-        resource_title: resource.title,
-        resource_category: resource.category,
-        cover_image_url: resource.coverImage,
-        is_free: resource.isFree,
-      });
-
-      // Increment download count on resource
-      if (!resource.id.startsWith('doc_guide_')) {
-        await supabase.rpc('increment_download_count', { resource_id: resource.id }).maybeSingle();
-      }
-    } catch (err) {
-      console.error('Error recording download:', err);
-    }
   };
 
   const role: UserRole = user ? user.role : 'guest';

@@ -165,15 +165,15 @@ export const ResourceLibrary: React.FC<ResourceLibraryProps> = ({
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 overflow-x-auto pb-2 scrollbar-thin pt-2">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto pb-2 scrollbar-thin pt-1">
             {categories.map(cat => (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+                className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
 activeCategory === cat.id
 ? 'bg-[#0F766E] text-white'
-: 'bg-[#F1F5F9] dark:bg-[#1E293B] text-[#64748B] dark:text-[#94A3B8] hover:bg-[#E2E8F0]'
+: 'bg-[#F1F5F9] dark:bg-[#0F172A] text-[#64748B] dark:text-[#94A3B8] hover:bg-[#E2E8F0]'
 }`}
               >
                 {cat.label}
@@ -212,7 +212,7 @@ activeCategory === cat.id
                   className="flex flex-col bg-white dark:bg-[#1E293B] rounded-3xl overflow-hidden border border-[#E2E8F0] dark:border-[#334155] hover:border-[#0F766E] transition-colors group"
                 >
                   {/* Book Cover Area */}
-                  <div className="relative w-full aspect-[3/4] max-h-80 bg-[#1E293B] p-4 sm:p-6 flex items-center justify-center overflow-hidden">
+                  <div className="relative w-full aspect-[4/3] sm:aspect-[3/4] max-h-64 sm:max-h-80 bg-[#1E293B] p-4 sm:p-6 flex items-center justify-center overflow-hidden">
                     
                     {/* Badge */}
                     {resource.isFree ? (
@@ -258,7 +258,7 @@ activeCategory === cat.id
                   </div>
 
                   {/* Book Details Content */}
-                  <div className="flex-1 p-6 flex flex-col justify-between space-y-4">
+                  <div className="flex-1 p-4 sm:p-6 flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       {/* Meta Info: Rating & Pages */}
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B] dark:text-[#94A3B8]">
@@ -333,7 +333,7 @@ activeCategory === cat.id
                       </div>
 
                       {/* Action Buttons */}
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="grid grid-cols-1 min-[390px]:grid-cols-2 gap-2">
                         {/* Button 1: Read Online / Preview */}
                         <button
                           onClick={() => openReader(resource)}
@@ -401,13 +401,13 @@ isAuthenticated
         )}
 
         {/* Promo Code Banner in Store */}
-        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-[#1E293B] text-white flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-10 sm:mt-14 p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#1E293B] text-white flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
           <div className="space-y-1 text-center md:text-left">
             <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/20 text-xs font-semibold">
               <Sparkles className="w-3 h-3 text-white" />
               <span>SPECIAL ACADEMY DISCOUNT</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-semibold">
+            <h3 className="text-lg sm:text-2xl font-semibold">
               Get 50% Off Any Premium Guide Today
             </h3>
             <p className="text-[#CBD5E1] text-xs sm:text-sm">
@@ -415,13 +415,13 @@ isAuthenticated
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <div className="px-4 py-2.5 bg-white/10 rounded-xl border border-white/25 text-sm font-mono font-semibold tracking-widest text-white">
               ARIF50
             </div>
             <Link
-              href="/#guides"
-              className="px-5 py-2.5 rounded-xl bg-[#0F766E] text-white font-semibold text-xs hover:bg-[#115E59] transition-colors"
+              href="/guides"
+              className="px-5 py-2.5 rounded-xl bg-[#0F766E] text-white font-semibold text-xs hover:bg-[#115E59] transition-colors whitespace-nowrap"
             >
               Browse Books
             </Link>

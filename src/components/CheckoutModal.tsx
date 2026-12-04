@@ -78,18 +78,18 @@ export const CheckoutModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1E293B] animate-fadeIn overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#1E293B] rounded-3xl overflow-hidden border border-[#E2E8F0] dark:border-[#334155] my-auto">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2 sm:p-6 bg-[#1E293B]/90 animate-fadeIn overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-[#1E293B] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E2E8F0] dark:border-[#334155] my-auto">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-[#0070BA] text-white border-b border-[#E2E8F0] dark:border-[#334155]">
-          <div className="flex items-center gap-2.5">
-<div className="w-8 h-8 rounded-lg bg-white/20 text-white flex items-center justify-center">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 bg-[#0070BA] text-white border-b border-[#E2E8F0] dark:border-[#334155]">
+          <div className="flex items-center gap-2.5 min-w-0">
+<div className="w-8 h-8 rounded-lg bg-white/20 text-white flex items-center justify-center shrink-0">
             <Globe className="w-4 h-4" />
           </div>
-            <div>
-              <h3 className="text-base font-semibold">Secure PayPal Checkout</h3>
-              <p className="text-xs text-white/70">
+            <div className="min-w-0">
+              <h3 className="text-base font-semibold truncate">Secure PayPal Checkout</h3>
+              <p className="text-xs text-white/70 truncate">
                 Dr. Arif Chowdhury — ConciousLivin Health Academy
               </p>
             </div>
@@ -98,14 +98,14 @@ export const CheckoutModal: React.FC = () => {
           <button
             onClick={handleClose}
             aria-label="Close checkout"
-            className="p-2 rounded-lg bg-white/10 text-white/70 hover:text-white hover:bg-white/20 transition-colors"
+            className="p-2 rounded-lg bg-white/10 text-white/70 hover:text-white hover:bg-white/20 transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleProcessPayment} className="p-6 sm:p-8 space-y-6">
+        <form onSubmit={handleProcessPayment} className="p-4 sm:p-8 space-y-5 sm:space-y-6">
           
           {/* Customer Information */}
           <div className="space-y-4">
@@ -204,7 +204,7 @@ export const CheckoutModal: React.FC = () => {
             <ArrowRight className="w-4 h-4" />
           </button>
 
-          <div className="flex items-center justify-center gap-4 text-[11px] text-[#64748B] dark:text-[#94A3B8] font-normal pt-1">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] text-[#64748B] dark:text-[#94A3B8] font-normal pt-1 text-center">
             <span className="flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-[#0F766E] dark:text-[#14B8A6]" />
               256-Bit SSL Encrypted

@@ -74,21 +74,21 @@ function TrendingGuides() {
   };
 
   return (
-    <section className="py-20 bg-white dark:bg-[#0F172A]" id="guides">
+    <section className="py-14 sm:py-20 bg-white dark:bg-[#0F172A]" id="guides">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F4F1] dark:bg-[#134E4A] text-[#0F766E] dark:text-[#14B8A6] text-xs font-semibold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
               <span>TRENDING GUIDES</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-[#1E293B] dark:text-[#E2E8F0] tracking-tight mt-2">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-[#1E293B] dark:text-[#E2E8F0] tracking-tight mt-2">
               Top 3 Clinical Guides This Month
             </h2>
           </div>
           <Link
             href="/guides"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-[#0F766E] dark:text-[#14B8A6] hover:bg-[#E6F4F1] dark:hover:bg-[#134E4A] transition-colors"
+            className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-[#0F766E] dark:text-[#14B8A6] hover:bg-[#E6F4F1] dark:hover:bg-[#134E4A] transition-colors shrink-0"
           >
             View All Guides
             <ArrowRight className="w-4 h-4" />
@@ -125,16 +125,16 @@ function TrendingGuides() {
                   )}
                 </div>
 
-                <div className="p-5 flex flex-col flex-1">
-                  <div className="flex items-center gap-2 mb-2">
+                <div className="p-4 sm:p-5 flex flex-col flex-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-2">
                     <div className="flex items-center gap-1">
                       <Star className="w-3.5 h-3.5 fill-current" style={{ color: '#F59E0B' }} />
                       <span className="text-sm font-semibold text-[#1E293B] dark:text-[#E2E8F0]">{resource.rating}</span>
                     </div>
                     <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">({resource.reviewCount.toLocaleString()})</span>
-                    <span className="w-px h-4 mx-2 bg-[#E2E8F0] dark:bg-[#334155]" />
+                    <span className="w-px h-3.5 mx-1 sm:mx-2 bg-[#E2E8F0] dark:bg-[#334155]" />
                     <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{resource.pages} pages</span>
-                    <span className="w-px h-4 mx-2 bg-[#E2E8F0] dark:bg-[#334155]" />
+                    <span className="w-px h-3.5 mx-1 sm:mx-2 bg-[#E2E8F0] dark:bg-[#334155]" />
                     <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{resource.readingTime}</span>
                   </div>
 
@@ -145,7 +145,7 @@ function TrendingGuides() {
                     {resource.subtitle}
                   </p>
 
-                  <div className="flex items-center justify-between mt-auto pt-3 border-t border-[#E2E8F0] dark:border-[#334155]">
+                  <div className="flex items-center justify-between gap-2 mt-auto pt-3 border-t border-[#E2E8F0] dark:border-[#334155]">
                     <div className="flex items-center gap-1.5">
                       {resource.isFree ? (
                         <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#D1FAE5] dark:bg-[#064E3B] text-[#065F46] dark:text-[#A7F3D0] text-xs font-semibold">
@@ -158,13 +158,13 @@ function TrendingGuides() {
                         </span>
                       )}
                     </div>
-                    <button
-                      onClick={() => window.location.href = `/guides#${resource.id}`}
+                    <Link
+                      href={`/guides#${resource.id}`}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0F766E] dark:text-[#14B8A6] hover:bg-[#E6F4F1] dark:hover:bg-[#134E4A] transition-colors"
                     >
                       View Details
                       <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </article>
@@ -196,38 +196,38 @@ export default function HomePage() {
       <StatsBar stats={trustMarkers} />
 
       {/* Features Grid - Quick Access to All Pages */}
-      <section className="py-20 bg-[#F9FAFB] dark:bg-[#0F172A]" id="features">
+      <section className="py-14 sm:py-20 bg-[#F9FAFB] dark:bg-[#0F172A]" id="features">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
+          <div className="text-center max-w-3xl mx-auto space-y-4 mb-10 sm:mb-16">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F4F1] dark:bg-[#134E4A] text-[#0F766E] dark:text-[#14B8A6] text-xs font-semibold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
               <span>EXPLORE ConciousLivin ACADEMY</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-[#1E293B] dark:text-[#E2E8F0] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-[#1E293B] dark:text-[#E2E8F0] tracking-tight">
               Your Complete Clinical Health Platform
             </h2>
-            <p className="text-[#64748B] dark:text-[#94A3B8] text-base sm:text-lg">
+            <p className="text-[#64748B] dark:text-[#94A3B8] text-sm sm:text-lg">
               Access science-backed medical protocols, interactive tools, and personalized guidance — all curated by Dr. Arif Chowdhury.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {features.map((feature) => (
                 <Link
                   key={feature.title}
                   href={feature.href}
-                  className="group flex h-full flex-col p-6 sm:p-8 rounded-2xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] transition-colors hover:border-[#0F766E]"
+                  className="group flex h-full flex-col p-5 sm:p-8 rounded-2xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] transition-colors hover:border-[#0F766E]"
                 >
                   <div className="space-y-4">
                     <div className="w-12 h-12 rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-[#F1F5F9] dark:bg-[#0F172A] flex items-center justify-center">
                       <feature.icon className="w-6 h-6 text-[#0F766E] dark:text-[#14B8A6]" />
                     </div>
 
-                    <h3 className="text-xl font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
+                    <h3 className="text-lg sm:text-xl font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
                       {feature.title}
                     </h3>
 
-                    <p className="text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
+                    <p className="text-sm text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
                       {feature.description}
                     </p>
 
@@ -249,29 +249,29 @@ export default function HomePage() {
       <Testimonials />
 
       {/* CTA Section */}
-      <section className="py-20 bg-[#1E293B] text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <section className="py-14 sm:py-20 bg-[#1E293B] text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5 sm:space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold">
             <Shield className="w-3.5 h-3.5" />
             <span>MEDICAL DISCLAIMER</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-semibold">
+          <h2 className="text-2xl sm:text-4xl font-semibold">
             Ready to Transform Your Health?
           </h2>
-          <p className="text-[#E2E8F0] text-lg sm:text-xl max-w-2xl mx-auto">
+          <p className="text-[#E2E8F0] text-base sm:text-xl max-w-2xl mx-auto">
             Join 12,000+ patients using Dr. Arif&apos;s clinical protocols. Start with free guides or book a personalized consultation.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2 sm:pt-4">
             <Link
               href="/guides"
-              className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold text-sm transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold text-sm transition-colors"
             >
               <CheckCircle2 className="w-4 h-4 mr-2" />
               Browse Free Guides
             </Link>
             <Link
               href="/consultation"
-              className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-transparent text-white border border-white/30 font-semibold text-sm hover:bg-white/10 transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-transparent text-white border border-white/30 font-semibold text-sm hover:bg-white/10 transition-colors"
             >
               <Stethoscope className="w-4 h-4 mr-2" />
               Book Consultation

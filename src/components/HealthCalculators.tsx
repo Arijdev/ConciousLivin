@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { 
@@ -151,94 +151,94 @@ export const HealthCalculators: React.FC = () => {
   const sleepTimes = calculateSleepTimes();
 
   return (
-    <section id="calculators" className="py-20 bg-white dark:bg-[#1E293B] scroll-mt-20">
+    <section id="calculators" className="py-12 sm:py-20 bg-white dark:bg-[#1E293B] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F4F1] dark:bg-[#134E4A] text-[#0F766E] dark:text-[#14B8A6] text-xs font-semibold uppercase tracking-wider">
             <Activity className="w-3.5 h-3.5" />
             <span>INTERACTIVE CLINICAL DIAGNOSTICS</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-semibold text-[#1E293B] dark:text-[#E2E8F0] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-semibold text-[#1E293B] dark:text-[#E2E8F0] tracking-tight">
             Personalized Health & Metabolism Calculators
           </h2>
-          <p className="text-[#64748B] dark:text-[#94A3B8] text-base">
+          <p className="text-[#64748B] dark:text-[#94A3B8] text-sm sm:text-base">
             Input your personal biometrics to receive instant science-backed targets for body composition, hydration, daily macronutrients, and circadian sleep cycles.
           </p>
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex justify-center mb-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 bg-[#F1F5F9] dark:bg-[#1E293B] p-1.5 rounded-2xl border border-[#E2E8F0] dark:border-[#334155] w-full max-w-2xl">
+        <div className="flex justify-center mb-8 sm:mb-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-2 bg-[#F1F5F9] dark:bg-[#0F172A] p-1.5 rounded-2xl border border-[#E2E8F0] dark:border-[#334155] w-full max-w-2xl">
             <button
               onClick={() => setActiveTab('bmi')}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold transition-colors ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs font-semibold transition-colors ${
 activeTab === 'bmi'
 ? 'bg-[#0F766E] text-white'
 : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#1E293B] dark:hover:text-[#E2E8F0]'
 }`}
             >
-              <Scale className="w-4 h-4" />
-              <span>Smart BMI & Body</span>
+              <Scale className="w-4 h-4 shrink-0" />
+              <span className="truncate">Smart BMI & Body</span>
             </button>
 
             <button
               onClick={() => setActiveTab('water')}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold transition-colors ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs font-semibold transition-colors ${
 activeTab === 'water'
 ? 'bg-[#0F766E] text-white'
 : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#1E293B] dark:hover:text-[#E2E8F0]'
 }`}
             >
-              <Droplet className="w-4 h-4" />
-              <span>Hydration Tracker</span>
+              <Droplet className="w-4 h-4 shrink-0" />
+              <span className="truncate">Hydration Tracker</span>
             </button>
 
             <button
               onClick={() => setActiveTab('macros')}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold transition-colors ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs font-semibold transition-colors ${
 activeTab === 'macros'
 ? 'bg-[#0F766E] text-white'
 : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#1E293B] dark:hover:text-[#E2E8F0]'
 }`}
             >
-              <Flame className="w-4 h-4" />
-              <span>TDEE & Macros</span>
+              <Flame className="w-4 h-4 shrink-0" />
+              <span className="truncate">TDEE & Macros</span>
             </button>
 
             <button
               onClick={() => setActiveTab('sleep')}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold transition-colors ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs font-semibold transition-colors ${
 activeTab === 'sleep'
 ? 'bg-[#0F766E] text-white'
 : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#1E293B] dark:hover:text-[#E2E8F0]'
 }`}
             >
-              <Moon className="w-4 h-4" />
-              <span>Sleep Cycles</span>
+              <Moon className="w-4 h-4 shrink-0" />
+              <span className="truncate">Sleep Cycles</span>
             </button>
           </div>
         </div>
 
         {/* TAB 1: SMART BMI CALCULATOR */}
         {activeTab === 'bmi' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F9FAFB] dark:bg-[#0F172A] rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] dark:border-[#334155]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-[#F9FAFB] dark:bg-[#0F172A] rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-10 border border-[#E2E8F0] dark:border-[#334155]">
             <div className="lg:col-span-6 space-y-5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xl font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h3 className="text-lg sm:text-xl font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
                   Biometric Parameters
                 </h3>
-                <div className="flex bg-[#E2E8F0] rounded-lg p-0.5 text-xs font-semibold">
+                <div className="flex self-start sm:self-auto bg-[#E2E8F0] dark:bg-[#1E293B] rounded-lg p-0.5 text-xs font-semibold">
                   <button
                     onClick={() => setUnit('metric')}
-                    className={`px-3 py-1 rounded ${unit === 'metric' ? 'bg-white dark:bg-[#1E293B] text-[#0F766E] dark:text-[#14B8A6]' : 'text-[#64748B] dark:text-[#94A3B8]'}`}
+                    className={`px-3 py-1.5 rounded ${unit === 'metric' ? 'bg-white dark:bg-[#0F172A] text-[#0F766E] dark:text-[#14B8A6]' : 'text-[#64748B] dark:text-[#94A3B8]'}`}
                   >
                     Metric (kg / cm)
                   </button>
                   <button
                     onClick={() => setUnit('imperial')}
-                    className={`px-3 py-1 rounded ${unit === 'imperial' ? 'bg-white dark:bg-[#1E293B] text-[#0F766E] dark:text-[#14B8A6]' : 'text-[#64748B] dark:text-[#94A3B8]'}`}
+                    className={`px-3 py-1.5 rounded ${unit === 'imperial' ? 'bg-white dark:bg-[#0F172A] text-[#0F766E] dark:text-[#14B8A6]' : 'text-[#64748B] dark:text-[#94A3B8]'}`}
                   >
                     Imperial (lbs / ft)
                   </button>
@@ -332,14 +332,14 @@ activeTab === 'sleep'
             </div>
 
             {/* BMI Output Card */}
-            <div className="lg:col-span-6 bg-white dark:bg-[#1E293B] rounded-2xl p-6 sm:p-8 border border-[#E2E8F0] dark:border-[#334155] space-y-5">
+            <div className="lg:col-span-6 bg-white dark:bg-[#1E293B] rounded-2xl p-4 sm:p-8 border border-[#E2E8F0] dark:border-[#334155] space-y-5">
               <div className="flex items-center justify-between border-b border-[#E2E8F0] dark:border-[#334155] pb-4">
                 <div>
                   <span className="text-xs uppercase font-semibold text-[#64748B] dark:text-[#94A3B8] tracking-wider">
                     Calculated Body Mass Index
                   </span>
-                  <div className="flex items-baseline gap-3 mt-1">
-                    <span className="text-4xl sm:text-5xl font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
+                  <div className="flex flex-wrap items-baseline gap-2 sm:gap-3 mt-1">
+                    <span className="text-3xl sm:text-5xl font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
                       {bmiResult.bmi}
                     </span>
                     <span className={`text-base font-semibold ${bmiResult.color}`}>
@@ -383,9 +383,9 @@ activeTab === 'sleep'
 
         {/* TAB 2: WATER HYDRATION TRACKER */}
         {activeTab === 'water' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F9FAFB] dark:bg-[#0F172A] rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] dark:border-[#334155]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-[#F9FAFB] dark:bg-[#0F172A] rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-10 border border-[#E2E8F0] dark:border-[#334155]">
             <div className="lg:col-span-6 space-y-5">
-              <h3 className="text-xl font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
+              <h3 className="text-lg sm:text-xl font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
                 Hydration Factors
               </h3>
 
@@ -404,7 +404,7 @@ activeTab === 'sleep'
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] mb-1">
                     Daily Exercise Intensity
@@ -487,9 +487,9 @@ activeTab === 'sleep'
 
         {/* TAB 3: TDEE & MACRO BREAKDOWN */}
         {activeTab === 'macros' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F9FAFB] dark:bg-[#0F172A] rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] dark:border-[#334155]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-[#F9FAFB] dark:bg-[#0F172A] rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-10 border border-[#E2E8F0] dark:border-[#334155]">
             <div className="lg:col-span-6 space-y-5">
-              <h3 className="text-xl font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
+              <h3 className="text-lg sm:text-xl font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
                 Nutritional Goal & Intake
               </h3>
 
@@ -497,7 +497,7 @@ activeTab === 'sleep'
                 <label className="block text-xs font-semibold text-[#64748B] dark:text-[#94A3B8]">
                   Select Primary Health Objective
                 </label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <button
                     onClick={() => setGoal('loss')}
                     className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-colors ${
@@ -552,7 +552,7 @@ goal === 'muscle'
               </div>
             </div>
 
-            <div className="lg:col-span-6 bg-white dark:bg-[#1E293B] rounded-2xl p-6 sm:p-8 border border-[#E2E8F0] dark:border-[#334155] space-y-5">
+            <div className="lg:col-span-6 bg-white dark:bg-[#1E293B] rounded-2xl p-4 sm:p-8 border border-[#E2E8F0] dark:border-[#334155] space-y-5">
               <div className="border-b border-[#E2E8F0] dark:border-[#334155] pb-4">
                 <span className="text-xs uppercase font-semibold text-[#64748B] dark:text-[#94A3B8] tracking-wider">
                   Target Daily Energy
@@ -600,9 +600,9 @@ goal === 'muscle'
 
         {/* TAB 4: SLEEP CYCLE OPTIMIZER */}
         {activeTab === 'sleep' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F9FAFB] dark:bg-[#0F172A] rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] dark:border-[#334155]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-[#F9FAFB] dark:bg-[#0F172A] rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-10 border border-[#E2E8F0] dark:border-[#334155]">
             <div className="lg:col-span-6 space-y-5">
-              <h3 className="text-xl font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
+              <h3 className="text-lg sm:text-xl font-semibold text-[#1E293B] dark:text-[#E2E8F0]">
                 Circadian Rhythm Synchronization
               </h3>
               <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
@@ -617,7 +617,7 @@ goal === 'muscle'
                   type="time"
                   value={wakeHour}
                   onChange={e => setWakeHour(e.target.value)}
-                  className="px-4 py-2.5 rounded-xl bg-white dark:bg-[#1E293B] text-[#1E293B] dark:text-[#E2E8F0] text-base font-semibold border border-[#E2E8F0] dark:border-[#334155] outline-none"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white dark:bg-[#1E293B] text-[#1E293B] dark:text-[#E2E8F0] text-base font-semibold border border-[#E2E8F0] dark:border-[#334155] outline-none"
                 />
               </div>
 
@@ -626,7 +626,7 @@ goal === 'muscle'
               </div>
             </div>
 
-            <div className="lg:col-span-6 bg-white dark:bg-[#1E293B] rounded-2xl p-6 sm:p-8 border border-[#E2E8F0] dark:border-[#334155] space-y-4">
+            <div className="lg:col-span-6 bg-white dark:bg-[#1E293B] rounded-2xl p-4 sm:p-8 border border-[#E2E8F0] dark:border-[#334155] space-y-4">
               <h4 className="text-xs uppercase font-semibold text-[#64748B] dark:text-[#94A3B8] tracking-wider">
                 Recommended Bedtimes for {wakeHour} Wakeup:
               </h4>
@@ -635,15 +635,15 @@ goal === 'muscle'
                 {sleepTimes.map((t, idx) => (
                   <div
                     key={idx}
-                    className={`flex items-center justify-between p-4 rounded-xl border transition-colors ${
+                    className={`flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl border transition-colors ${
 idx === 0
 ? 'bg-[#E6F4F1] dark:bg-[#134E4A] border-[#0F766E] text-[#0F766E] dark:text-[#14B8A6]'
 : 'bg-[#F9FAFB] dark:bg-[#0F172A] border-[#E2E8F0] dark:border-[#334155] text-[#1E293B] dark:text-[#E2E8F0]'
 }`}
                   >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-2xl font-semibold font-mono">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xl sm:text-2xl font-semibold font-mono">
                           {t.timeString}
                         </span>
                         {idx === 0 && (

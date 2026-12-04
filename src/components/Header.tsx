@@ -103,20 +103,26 @@ export const Header: React.FC = () => {
           <div
             ref={backdropRef}
             onClick={closeMobileMenu}
-            className="xl:hidden fixed inset-0 bg-black/50 z-40 animate-fadeIn"
+            className="lg:hidden fixed inset-0 bg-black/50 z-40 animate-fadeIn"
             aria-hidden="true"
           />
           {/* Drawer - Full Screen on Mobile */}
           <div 
             ref={mobileMenuRef}
-            className="xl:hidden fixed inset-0 z-50 bg-white dark:bg-[#0F172A] animate-slideInRight overflow-y-auto flex flex-col"
+            className="lg:hidden fixed inset-0 z-50 bg-white dark:bg-[#0F172A] animate-slideInRight overflow-y-auto flex flex-col"
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
           >
-            <div className="p-4 pb-6 space-y-3 flex-1">
-              {/* Close button at top */}
-              <div className="flex justify-end mb-2">
+            <div className="p-4 sm:p-6 pb-8 space-y-4 flex-1 max-w-lg w-full mx-auto">
+              {/* Top Bar with Brand & Close */}
+              <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0] dark:border-[#334155]">
+                <Link href="/" onClick={closeMobileMenu} className="flex items-center gap-2.5 min-w-0">
+                  <LogoMark className="h-8 w-8 shrink-0" />
+                  <span className="font-semibold text-base tracking-tight text-[#1E293B] dark:text-[#E2E8F0] truncate">
+                    Concious<span className="text-[#0F766E] dark:text-[#14B8A6]">Livin</span>
+                  </span>
+                </Link>
                 <button
                   onClick={closeMobileMenu}
                   aria-label="Close menu"
@@ -129,14 +135,14 @@ export const Header: React.FC = () => {
               {/* Nav Links */}
               <nav className="space-y-1">
                 {navLinks.map(link => (
-                  <a
+                  <Link
                     key={link.name}
                     href={link.href}
                     onClick={closeMobileMenu}
-                    className="block px-4 py-3 rounded-xl text-base font-semibold text-[#1E293B] dark:text-[#E2E8F0] hover:bg-[#F9FAFB] dark:hover:bg-[#0F172A] transition-colors"
+                    className="block px-4 py-3 rounded-xl text-base font-semibold text-[#1E293B] dark:text-[#E2E8F0] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 ))}
               </nav>
 
@@ -169,7 +175,7 @@ export const Header: React.FC = () => {
                     <span>{isDoctor ? 'Doctor Admin Portal' : 'My Account & History'}</span>
                   </button>
                 ) : (
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <button
                       onClick={() => {
                         closeMobileMenu();
@@ -200,19 +206,19 @@ export const Header: React.FC = () => {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/95 dark:bg-[#0F172A]/95 border-b border-[#E2E8F0] dark:border-[#334155] py-3'
-            : 'bg-white/90 dark:bg-[#0F172A]/90 py-4'
+            ? 'bg-white/95 dark:bg-[#0F172A]/95 border-b border-[#E2E8F0] dark:border-[#334155] py-2.5 sm:py-3'
+            : 'bg-white/90 dark:bg-[#0F172A]/90 py-3 sm:py-4'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-2 sm:gap-4">
             
             {/* LEFT: Brand */}
             <Link href="/" className="flex min-w-0 items-center gap-2 sm:shrink-0 sm:gap-3" aria-label="ConciousLivin Home">
-              <LogoMark className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
-              <div className="flex min-w-0 flex-col hidden sm:flex">
+              <LogoMark className="h-8 w-8 shrink-0 sm:h-10 sm:w-10" />
+              <div className="flex min-w-0 flex-col">
                 <div className="flex items-center gap-1.5">
-                  <span className="truncate font-semibold text-base tracking-tight text-[#1E293B] dark:text-[#E2E8F0] sm:text-lg">
+                  <span className="truncate font-semibold text-sm tracking-tight text-[#1E293B] dark:text-[#E2E8F0] sm:text-lg">
                     Concious<span className="text-[#0F766E] dark:text-[#14B8A6]">Livin</span>
                   </span>
                   <span className="hidden rounded-full border border-[#0F766E] bg-[#E6F4F1] dark:bg-[#134E4A] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#0F766E] dark:text-[#14B8A6] xl:inline-flex">
@@ -226,20 +232,20 @@ export const Header: React.FC = () => {
             </Link>
 
             {/* CENTER: Desktop Nav Links */}
-            <nav className="hidden lg:flex items-center justify-center gap-4 flex-1" aria-label="Main navigation">
+            <nav className="hidden lg:flex items-center justify-center gap-1 xl:gap-3 flex-1" aria-label="Main navigation">
               {navLinks.map(link => (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
-                  className="whitespace-nowrap text-sm font-semibold text-[#1E293B] dark:text-[#E2E8F0] transition-colors hover:text-[#0F766E] dark:hover:text-[#14B8A6] px-3 py-2 rounded-lg hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
+                  className="whitespace-nowrap text-sm font-semibold text-[#1E293B] dark:text-[#E2E8F0] transition-colors hover:text-[#0F766E] dark:hover:text-[#14B8A6] px-2.5 xl:px-3 py-2 rounded-lg hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
             </nav>
 
             {/* RIGHT: Action Controls */}
-            <div className="flex shrink-0 items-center gap-3 flex-nowrap">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-3 flex-nowrap">
               {/* Country Select - Desktop */}
               <div className="hidden xl:flex items-center gap-1.5" suppressHydrationWarning>
                 <Globe2 className="h-4 w-4 text-[#0F766E] dark:text-[#14B8A6] shrink-0" />
@@ -274,7 +280,7 @@ export const Header: React.FC = () => {
                   {isDoctor ? (
                     <button
                       onClick={() => setIsDoctorPortalOpen(true)}
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#1E293B] text-white border border-[#334155] text-sm font-semibold hover:bg-[#334155] dark:hover:bg-[#0F172A] transition-colors shrink-0"
+                      className="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-[#1E293B] text-white border border-[#334155] text-sm font-semibold hover:bg-[#334155] dark:hover:bg-[#0F172A] transition-colors shrink-0"
                     >
                       <Stethoscope className="w-4 h-4 text-[#0F766E] dark:text-[#14B8A6]" />
                       <span className="hidden sm:inline">Doctor Portal</span>
@@ -282,9 +288,9 @@ export const Header: React.FC = () => {
                   ) : (
                     <button
                       onClick={() => setIsCustomerDashboardOpen(true)}
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#F1F5F9] dark:bg-[#1E293B] hover:bg-[#E2E8F0] text-[#1E293B] dark:text-[#E2E8F0] border border-[#E2E8F0] dark:border-[#334155] text-sm font-semibold transition-colors shrink-0"
+                      className="flex items-center gap-2 p-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#F1F5F9] dark:bg-[#1E293B] hover:bg-[#E2E8F0] text-[#1E293B] dark:text-[#E2E8F0] border border-[#E2E8F0] dark:border-[#334155] text-sm font-semibold transition-colors shrink-0"
                     >
-                      <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 border border-[#0F766E]">
+                      <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden shrink-0 border border-[#0F766E]">
                         <Image
                           src={user.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80'}
                           alt={user.name}
@@ -301,7 +307,7 @@ export const Header: React.FC = () => {
               ) : (
                 <button
                   onClick={() => openAuthModal('customer-login')}
-                  className="hidden xl:flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold text-[#1E293B] dark:text-[#E2E8F0] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] transition-colors shrink-0"
+                  className="hidden lg:flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold text-[#1E293B] dark:text-[#E2E8F0] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] transition-colors shrink-0"
                 >
                   <User className="w-4 h-4 text-[#0F766E] dark:text-[#14B8A6]" />
                   <span>Sign In</span>
@@ -312,7 +318,7 @@ export const Header: React.FC = () => {
               <button
                 onClick={() => setIsCartOpen(true)}
                 aria-label="Shopping Cart"
-                className="relative flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0F766E] text-white text-sm font-semibold transition-colors hover:bg-[#115E59] shrink-0"
+                className="relative flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-[#0F766E] text-white text-sm font-semibold transition-colors hover:bg-[#115E59] shrink-0"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span className="hidden sm:inline">Cart</span>
@@ -328,7 +334,7 @@ export const Header: React.FC = () => {
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 aria-label="Toggle Navigation Menu"
                 aria-expanded={isMobileMenuOpen}
-                className="xl:hidden flex items-center justify-center w-10 h-10 rounded-lg text-[#1E293B] dark:text-[#E2E8F0] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors shrink-0"
+                className="lg:hidden flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg text-[#1E293B] dark:text-[#E2E8F0] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors shrink-0"
               >
                 {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>

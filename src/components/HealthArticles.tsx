@@ -182,12 +182,12 @@ selectedCategory === category
       {/* Full Article Reading Modal */}
       {selectedArticle && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/70 p-0 sm:p-4">
-          <div className="relative flex max-h-dvh w-full flex-col overflow-hidden bg-white dark:bg-[#1E293B] sm:max-h-[92dvh] sm:max-w-3xl sm:rounded-2xl sm:border sm:border-[#E2E8F0] dark:border-[#334155]">
+          <div className="relative flex h-[100dvh] sm:h-auto w-full flex-col overflow-hidden bg-white dark:bg-[#1E293B] sm:max-h-[92dvh] sm:max-w-3xl sm:rounded-2xl sm:border sm:border-[#E2E8F0] dark:border-[#334155]">
             
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 bg-[#1E293B] text-white border-b border-[#E2E8F0] dark:border-[#334155]">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 bg-[#1E293B] text-white border-b border-[#E2E8F0] dark:border-[#334155]">
               <div className="min-w-0 flex-1 pr-3">
-                <span className="block truncate text-xs font-semibold text-[#0F766E] dark:text-[#14B8A6]">
+                <span className="block truncate text-xs font-semibold text-[#14B8A6]">
                   {selectedArticle.category} • {selectedArticle.readTime}
                 </span>
                 <span className="sr-only">Article controls</span>
@@ -196,16 +196,16 @@ selectedCategory === category
               <button
                 onClick={() => setSelectedArticle(null)}
                 aria-label="Close article"
-                className="p-2 rounded-lg bg-[#334155] text-[#64748B] dark:text-[#94A3B8] hover:text-white transition-colors"
+                className="p-2 rounded-lg bg-[#334155] text-[#CBD5E1] hover:text-white transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Modal Article Content */}
-            <div className="flex-1 space-y-6 overflow-y-auto p-5 sm:p-10">
+            <div className="flex-1 space-y-6 overflow-y-auto p-4 sm:p-10">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-semibold text-[#1E293B] dark:text-[#E2E8F0] leading-tight">
+                <h2 className="text-xl sm:text-3xl font-semibold text-[#1E293B] dark:text-[#E2E8F0] leading-tight">
                   {selectedArticle.title}
                 </h2>
                 <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
@@ -239,14 +239,14 @@ selectedCategory === category
                 Health information is educational and does not replace personal medical advice.
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-[#E2E8F0] dark:border-[#334155] pt-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#E2E8F0] dark:border-[#334155] pt-5">
                 <div className="flex items-center gap-1.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
                   <LogoMark className="h-4 w-4 shrink-0" />
                   <span>ConciousLivin Health Academy</span>
                 </div>
                 <button
                   onClick={() => setSelectedArticle(null)}
-                  className="rounded-xl bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#115E59]"
+                  className="w-full sm:w-auto rounded-xl bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#115E59]"
                 >
                   Done reading
                 </button>

@@ -2,25 +2,22 @@ import { HealthResource, HealthArticle, QuizQuestion, ConsultationPackage, Testi
 
 export const DOCTOR_INFO = {
   name: "Dr. Arif Chowdhury",
-  title: "PH.D, M.S. Clinical Nutrition, Lifestyle Medicine",
-  role: "Health Tutor, Cardiometabolic Physician & Holistic Longevity Coach",
-  tagline: "Empowering you to reverse chronic disease, optimize cellular metabolism, and live a vibrant life through science-backed functional medicine.",
+  title: "Ph.D. Nanochemistry, M.Sc. Chemistry & Applied Nutrition",
+  role: "Health Educator & Nanochemistry Researcher",
+  tagline: "Making science-informed nutrition and wellbeing education accessible through practical, research-led resources.",
   yearsExperience: "15+",
   patientsTransformed: "50,000+",
   booksPublished: "8",
   rating: "4.95",
   ratingCount: "12,480",
-  bio: `Dr. Arif Chowdhury is a globally recognized physician, educator, and lifestyle medicine pioneer. After over 15 years in clinical practice witnessing the escalating epidemic of preventable metabolic disorders, Dr. Chowdhury transitioned from conventional symptom-masking approaches to root-cause functional medicine. 
-  
-  He combines cutting-edge biomarker analysis, clinical nutritional therapeutics, and evidence-based lifestyle biohacking to help people achieve effortless energy, optimal cardiovascular health, and extended biological youth. Through his digital masterclasses, books, and consultation programs, Dr. Chowdhury mentors individuals across 42 countries.`,
-  certifications: [
-    "MBBS - Distinguished Clinical Honors",
-    "Master of Science (M.S.) in Clinical Human Nutrition",
-    "Board Certified Lifestyle Medicine Physician (IBLM)",
-    "Fellow, American College of Nutrition (FACN)",
-    "Certified Functional Medicine Practitioner (IFMCP)"
+  bio: `Dr. Arif Chowdhury holds a B.Sc. in Chemistry from Aligarh Muslim University (AMU), an M.Sc. in Chemistry from IIT Hyderabad, and a Ph.D. in Nanochemistry from IIT Patna. He also holds a Diploma in Applied Nutrition from VLCC Institute. Through ConciousLivin Health Academy, he creates educational resources about nutrition, lifestyle, and wellbeing.`,
+  qualifications: [
+    { degree: "B.Sc. in Chemistry", institution: "Aligarh Muslim University (AMU)" },
+    { degree: "M.Sc. in Chemistry", institution: "IIT Hyderabad" },
+    { degree: "Ph.D. in Nanochemistry", institution: "IIT Patna" },
+    { degree: "Diploma in Applied Nutrition", institution: "VLCC Institute" },
   ],
-  clinicLocation: "ConciousLivin Medical & Longevity Institute",
+  clinicLocation: "ConciousLivin Health Academy",
   hours: "Monday – Saturday: 9:00 AM – 7:00 PM (EST)",
   email: "dr.arif@conciouslivin.in",
   socials: {

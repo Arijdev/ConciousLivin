@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Clinical Health Articles',
   description:
-    'Evidence-based articles on nutrition, fasting, heart health, detox, and longevity by Dr. Arif Chowdhury, MD.',
+    'Evidence-informed articles on nutrition, fasting, heart health, detox, and longevity by Dr. Arif Chowdhury, Ph.D. in Nanochemistry.',
   path: '/articles',
 });
 

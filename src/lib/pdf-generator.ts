@@ -77,7 +77,7 @@ export function generateBookPdf(resource: HealthResource): Promise<Buffer> {
       const authorBoxY = doc.y;
       doc.roundedRect(54, authorBoxY, pageWidth, 60, 8).fillAndStroke('#f8fafc', '#e2e8f0');
       doc.fontSize(11).font('Helvetica-Bold').fillColor('#0f766e').text('Dr. Arif Chowdhury', 64, authorBoxY + 14);
-      doc.fontSize(8.5).font('Helvetica').fillColor('#334155').text('PhD, M.S. Clinical Nutrition, Board Certified Lifestyle Medicine Physician', 64, authorBoxY + 28);
+      doc.fontSize(8.5).font('Helvetica').fillColor('#334155').text('B.Sc. & M.Sc. Chemistry, Ph.D. Nanochemistry, Diploma in Applied Nutrition', 64, authorBoxY + 28);
       doc.fontSize(8).font('Helvetica-Oblique').fillColor('#64748b').text('ConciousLivin Longevity Institute • 50,000+ Patient Transformations', 64, authorBoxY + 42);
 
       doc.y = authorBoxY + 75;

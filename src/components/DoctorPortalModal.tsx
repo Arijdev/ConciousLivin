@@ -326,7 +326,7 @@ export const DoctorPortalModal: React.FC = () => {
             <LogoMark variant="onInk" className="h-9 w-9 sm:h-10 sm:w-10 shrink-0" />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-base sm:text-lg font-semibold text-white truncate">Dr. Arif Chowdhury MD</h3>
+                <h3 className="text-base sm:text-lg font-semibold text-white truncate">Dr. Arif Chowdhury, PhD</h3>
                 <span className="px-2 py-0.5 rounded-full bg-[#0F766E] text-white text-[10px] font-semibold uppercase tracking-wider border border-[#0F766E] shrink-0">
                   Admin Console
                 </span>

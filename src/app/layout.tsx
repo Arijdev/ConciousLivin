@@ -7,11 +7,11 @@ import { ALL_KEYWORDS } from '@/lib/keywords';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Conscious Living Health Academy | Dr. Arif Chowdhury MD',
+    default: 'Conscious Living Health Academy | Dr. Arif Chowdhury',
     template: '%s | Conscious Living Health Academy',
   },
   description:
-    'Conscious Living Health Academy by Dr. Arif Chowdhury MD (MBBS, M.S. Clinical Nutrition) offers evidence-based clinical health guides, virtual consultations, health calculators, and longevity protocols. Master conscious living through clinical nutrition, gut health, heart health, fasting, and metabolic optimization.',
+    'Conscious Living Health Academy by Dr. Arif Chowdhury, Ph.D. in Nanochemistry, offers educational resources on nutrition, gut health, heart health, fasting, and wellbeing.',
   applicationName: 'Conscious Living Health Academy',
   authors: [{ name: 'Dr. Arif Chowdhury', url: SITE_URL }],
   creator: 'Dr. Arif Chowdhury',
@@ -22,24 +22,24 @@ export const metadata: Metadata = {
     type: 'website',
     url: SITE_URL,
     siteName: 'Conscious Living Health Academy',
-    title: 'Conscious Living Health Academy | Dr. Arif Chowdhury MD',
+    title: 'Conscious Living Health Academy | Dr. Arif Chowdhury',
     description:
-      'Conscious Living Health Academy by Dr. Arif Chowdhury MD offers evidence-based clinical health guides, virtual consultations, health calculators, and longevity protocols for conscious living.',
+      'Conscious Living Health Academy by Dr. Arif Chowdhury, Ph.D. in Nanochemistry, offers health education guides, virtual consultations, and wellbeing resources.',
     locale: 'en_US',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Conscious Living Health Academy - Dr. Arif Chowdhury MD',
+        alt: 'Conscious Living Health Academy - Dr. Arif Chowdhury',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Conscious Living Health Academy | Dr. Arif Chowdhury MD',
+    title: 'Conscious Living Health Academy | Dr. Arif Chowdhury',
     description:
-      'Evidence-based clinical health guides, virtual consultations, and longevity protocols by Dr. Arif Chowdhury MD for conscious living.',
+      'Educational health guides, virtual consultations, and wellbeing resources by Dr. Arif Chowdhury for conscious living.',
     images: ['/og-image.png'],
   },
   robots: {
@@ -75,7 +75,7 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'MedicalOrganization',
+      '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
       name: 'Conscious Living Health Academy',
       alternateName: 'ConciousLivin Health Academy',
@@ -92,10 +92,14 @@ const structuredData = {
         '@type': 'Person',
         '@id': `${SITE_URL}/#person`,
         name: 'Dr. Arif Chowdhury',
-        alternateName: 'Arif Chowdhury MD',
-        medicalSpecialty: 'Clinical Nutrition',
-        jobTitle: 'Clinical Nutritionist, MBBS, M.S. Clinical Nutrition',
-        description: 'MBBS, M.S. Clinical Nutrition. Author of Conscious Living clinical health guides and protocols.',
+        jobTitle: 'Health Educator and Nanochemistry Researcher',
+        description: 'Ph.D. in Nanochemistry, degrees in Chemistry, and a Diploma in Applied Nutrition. Author of health education resources.',
+        hasCredential: [
+          'B.Sc. in Chemistry, Aligarh Muslim University (AMU)',
+          'M.Sc. in Chemistry, IIT Hyderabad',
+          'Ph.D. in Nanochemistry, IIT Patna',
+          'Diploma in Applied Nutrition, VLCC Institute',
+        ],
         url: SITE_URL,
         sameAs: [
           'https://linkedin.com/in/drarifchowdhury',
@@ -111,7 +115,6 @@ const structuredData = {
         'Metabolic Health',
         'Conscious Living',
       ],
-      hasCredential: 'MBBS, M.S. Clinical Nutrition',
     },
     {
       '@type': 'WebSite',
@@ -135,7 +138,7 @@ const structuredData = {
       '@id': `${SITE_URL}/#webpage`,
       url: SITE_URL,
       name: 'Conscious Living Health Academy - Clinical Health Guides & Consultations',
-      description: 'Evidence-based clinical health guides, virtual consultations, health calculators, and longevity protocols by Dr. Arif Chowdhury MD for conscious living.',
+      description: 'Educational health guides, virtual consultations, health calculators, and wellbeing resources by Dr. Arif Chowdhury.',
       publisher: { '@id': `${SITE_URL}/#organization` },
       author: { '@id': `${SITE_URL}/#person` },
       inLanguage: 'en-US',

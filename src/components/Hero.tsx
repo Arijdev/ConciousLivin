@@ -116,7 +116,7 @@ export const Hero: React.FC = () => {
               <div className="relative w-full h-[320px] sm:h-[400px] lg:h-[420px] rounded-2xl overflow-hidden bg-[#F1F5F9] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155]">
                 <Image
                   src="/images/dr_arif.jpg"
-                  alt="Dr. Arif Chowdhury - Health Tutor & Cardiometabolic Physician"
+                  alt="Dr. Arif Chowdhury - Health Educator & Nanochemistry Researcher"
                   fill
                   sizes="(max-width: 768px) 100vw, 450px"
                   className="object-cover object-top"

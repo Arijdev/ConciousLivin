@@ -222,7 +222,7 @@ export const Header: React.FC = () => {
                     Concious<span className="text-[#0F766E] dark:text-[#14B8A6]">Livin</span>
                   </span>
                   <span className="hidden rounded-full border border-[#0F766E] bg-[#E6F4F1] dark:bg-[#134E4A] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#0F766E] dark:text-[#14B8A6] xl:inline-flex">
-                    DR. ARIF MD
+                    DR. ARIF PhD
                   </span>
                 </div>
                 <span className="hidden text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] xl:inline">

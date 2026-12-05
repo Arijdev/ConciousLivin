@@ -118,7 +118,7 @@ export const Footer: React.FC = () => {
               markClassName="h-9 w-9"
               textClassName="text-base leading-tight text-[#1E293B] dark:text-[#E2E8F0]"
               descriptor="Health Academy"
-              byline={`${DOCTOR_INFO.name}, MD`}
+              byline={`${DOCTOR_INFO.name}, PhD in Nanochemistry`}
             />
             <p className="text-[#64748B] dark:text-[#94A3B8] leading-relaxed max-w-md">
               {DOCTOR_INFO.tagline}

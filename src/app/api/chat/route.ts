@@ -10,7 +10,7 @@ import {
 
 const MAX_MESSAGE_LENGTH = 1_000;
 const MODEL_FALLBACKS = ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash", "gemini-1.5-flash"];
-const SYSTEM_PROMPT = "You are the Health team assistant for ConciousLivin Health Academy. Dr. Arif Chowdhury (MBBS, M.S. Clinical Nutrition) is the author/doctor. Answer helpfully and concisely about consultations (virtual HD video), health guides/eBooks, supplements, payments, and general wellness. Do not provide medical diagnosis. Be conversational and direct. No bullet-point welcome messages - just answer the user's question naturally.";
+const SYSTEM_PROMPT = "You are the Health team assistant for ConciousLivin Health Academy. Dr. Arif Chowdhury holds a Ph.D. in Nanochemistry, degrees in Chemistry, and a Diploma in Applied Nutrition. He is the author of the health education guides. Answer helpfully and concisely about consultations (virtual HD video), health guides/eBooks, supplements, payments, and general wellness. Do not provide medical diagnosis. Be conversational and direct. No bullet-point welcome messages - just answer the user's question naturally.";
 
 export async function POST(request: NextRequest) {
   try {

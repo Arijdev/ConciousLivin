@@ -54,13 +54,13 @@ export default function Image() {
           </div>
           <div style={{ fontSize: 28, color: '#94A3B8', lineHeight: 1.4 }}>
             Evidence-based resources, virtual consultations, and clinical calculators by Dr. Arif
-            Chowdhury, MD.
+            Chowdhury, Ph.D. in Nanochemistry.
           </div>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ fontSize: 22, color: '#64748B' }}>conciouslivin.in</div>
-          <div style={{ fontSize: 22, color: '#14B8A6' }}>MBBS · M.S. Clinical Nutrition</div>
+          <div style={{ fontSize: 22, color: '#14B8A6' }}>Chemistry · Nanochemistry · Applied Nutrition</div>
         </div>
       </div>
     ),

@@ -45,7 +45,7 @@ export const AboutDoctor: React.FC = () => {
             <div className="relative w-full h-[340px] sm:h-[420px] lg:h-[460px] rounded-3xl overflow-hidden border border-[#E2E8F0] dark:border-[#334155] bg-[#F1F5F9] dark:bg-[#1E293B]">
               <Image
                 src="/images/dr_arif.jpg"
-                alt="Dr. Arif Chowdhury MD"
+                alt="Dr. Arif Chowdhury, Ph.D. in Nanochemistry"
                 fill
                 sizes="(min-width: 1024px) 480px, 100vw"
                 className="object-cover object-top"
@@ -53,7 +53,7 @@ export const AboutDoctor: React.FC = () => {
               
               <div className="absolute inset-x-0 bottom-0 bg-[#1E293B]/95 p-4 sm:p-6 text-white">
                 <span className="text-[#14B8A6] font-semibold text-xs uppercase tracking-wider">
-                  Senior Health Tutor & Physician
+                  Health Educator & Nanochemistry Researcher
                 </span>
                 <h3 className="text-xl sm:text-2xl font-semibold">{DOCTOR_INFO.name}</h3>
                 <p className="text-xs text-[#94A3B8] mt-0.5">{DOCTOR_INFO.title}</p>
@@ -64,13 +64,13 @@ export const AboutDoctor: React.FC = () => {
             <div className="p-5 rounded-2xl bg-[#F9FAFB] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] space-y-3">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] flex items-center gap-1.5">
                 <GraduationCap className="w-4 h-4 text-[#0F766E] dark:text-[#14B8A6]" />
-                <span>Verified Medical Credentials</span>
+                <span>Education &amp; Qualifications</span>
               </h4>
               <div className="space-y-2">
-                {DOCTOR_INFO.certifications.map((cert, idx) => (
-                  <div key={idx} className="flex items-start gap-2 text-xs text-[#1E293B] dark:text-[#E2E8F0]">
+                {DOCTOR_INFO.qualifications.map((qualification) => (
+                  <div key={qualification.degree} className="flex items-start gap-2 text-xs text-[#1E293B] dark:text-[#E2E8F0]">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#0F766E] dark:text-[#14B8A6] shrink-0 mt-0.5" />
-                    <span>{cert}</span>
+                    <span>{qualification.degree} — {qualification.institution}</span>
                   </div>
                 ))}
               </div>
@@ -99,7 +99,7 @@ export const AboutDoctor: React.FC = () => {
             <div className="space-y-3 pt-2">
               <h4 className="text-sm font-semibold text-[#1E293B] dark:text-[#E2E8F0] flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#0F766E] dark:text-[#14B8A6]" />
-                <span>The 4 Pillars of Dr. Arif’s Clinical Approach:</span>
+                <span>Key Areas in Dr. Arif’s Health Education:</span>
               </h4>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

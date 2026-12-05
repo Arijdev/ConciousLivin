@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Book a Consultation',
   description:
-    'Schedule your secure virtual consultation with Dr. Arif Chowdhury, MD and choose the clinical package that fits your health goals.',
+    'Schedule a secure virtual health consultation with Dr. Arif Chowdhury and choose the package that fits your wellbeing goals.',
   path: '/consultation/book',
   absoluteTitle: true,
 });

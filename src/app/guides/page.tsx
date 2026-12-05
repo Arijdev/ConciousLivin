@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ResourceLibrary } from '@/components/ResourceLibrary';
 import { ArrowRight, BookOpen, ShieldCheck } from 'lucide-react';
@@ -8,7 +7,7 @@ import { getPageKeywords } from '@/lib/keywords';
 export const metadata = pageMetadata({
   title: 'Clinical Health Guides & eBooks',
   description:
-    'Evidence-based clinical health guides by Dr. Arif Chowdhury MD for conscious living. Download free PDF guides on nutrition, gut health, longevity, heart health, fasting & detox. Premium masterclasses with lifetime access.',
+    'Health education guides by Dr. Arif Chowdhury, Ph.D. in Nanochemistry. Download free PDF guides on nutrition, gut health, longevity, heart health, fasting & detox.',
   path: '/guides',
   ogImage: '/og-guides.png',
   keywords: getPageKeywords('guides'),

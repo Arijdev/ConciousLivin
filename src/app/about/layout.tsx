@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'About Dr. Arif Chowdhury, MD',
+  title: 'About Dr. Arif Chowdhury',
   description:
-    'Meet Dr. Arif Chowdhury, MD (MBBS, M.S. Clinical Nutrition) — founder of ConciousLivin Health Academy, author of clinical health guides, and virtual longevity consultant.',
+    'Meet Dr. Arif Chowdhury, Ph.D. in Nanochemistry, with degrees in Chemistry from AMU and IIT Hyderabad and a Diploma in Applied Nutrition from VLCC Institute.',
   path: '/about',
 });
 
